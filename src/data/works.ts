@@ -33,9 +33,9 @@ export const works: Work[] = [
     summary:
       '大学の卒業研究。子宮頸がん患者の CT・PET 画像から、リンパ節ごとに転移の有無を推定するモデルの精度向上に取り組んでいる。',
     highlights: [
-      'CT と PET の統合方法として Late Fusion・特徴量レベルの統合・Cross-Attention を比較',
-      '評価を患者単位の Repeated Nested Cross-Validation に作り直し、検証データの使い回しによる過大評価をなくした',
-      'リンパ節の大きさだけを使うモデルを比較の基準に置き、画像モデルが大きさ以上の情報を捉えているかを検証',
+      'CT と PET の統合方法を 3 通り比較',
+      '患者単位の Nested CV で過大評価をなくした',
+      'リンパ節の大きさだけのモデルを基準に比較',
     ],
     tech: ['Python', 'PyTorch', 'MTANN', 'Transformer', '3D CNN', 'Radiomics'],
     links: [],
@@ -47,9 +47,9 @@ export const works: Work[] = [
     summary:
       'レシートを撮影すると AI が品目と金額を読み取り、支出を記録・集計する家計簿アプリ。',
     highlights: [
-      'Gemini によるレシート解析と、ユーザーごとのカテゴリ学習',
-      'Supabase の共有 DB を migration で管理し、本番 DB の事前検証を CI に組み込み',
-      'GitHub Actions → GHCR → VPS の自動デプロイ',
+      'Gemini でレシートを解析し、カテゴリを学習',
+      '共有 DB を migration で管理し、CI で事前検証',
+      'GitHub Actions から VPS へ自動デプロイ',
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Gemini', 'Docker'],
     links: [
@@ -67,8 +67,8 @@ export const works: Work[] = [
     summary:
       '買い物の単価を記録して、店ごと・商品ごとに厳密に比較できるメモアプリ。',
     highlights: [
-      'AI家計簿から単価比較機能を分離して独立したアプリに',
-      'AI家計簿と同じ共有 DB・デプロイ基盤の上で運用',
+      'AI家計簿の単価比較機能を独立したアプリに',
+      'AI家計簿と同じ DB とデプロイ基盤で運用',
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Docker'],
     links: [
@@ -80,14 +80,35 @@ export const works: Work[] = [
     ],
   },
   {
+    title: 'LLM の数学推論チューニング',
+    period: '2026',
+    category: 'コンペ',
+    summary:
+      'GENIAC-PRIZE 2026 テーマ2 のスクリーニング課題。Qwen3-4B-Base が数学の問題を解けるようにチューニングし、324 人中 11 位。',
+    highlights: [
+      'LoRA による 2 段階の SFT と学習データの選別',
+      '自己生成の正解で再学習する STaR を導入',
+      '評価用の問題を外した検証セットで比較',
+    ],
+    tech: ['Python', 'PyTorch', 'LoRA', 'vLLM'],
+    links: [],
+    result: {
+      label: '公式スコア',
+      before: '0.221',
+      after: '0.375',
+      note: '初期の提出から最終提出まで',
+    },
+  },
+  {
     title: 'Pコン跡の認識',
     period: '2026',
     category: 'コンペ',
     summary:
       '富士フイルム AI FDE ハッカソンで、コンクリート壁面画像からPコン跡を検出するモデルを開発。',
     highlights: [
-      'タイル画像から元写真を復元し、周辺領域を含めて判定',
-      '間違えやすいタイルを重点的に学習させ、暗い帯状の物体への誤検出を合成データで抑制',
+      'タイルから元写真を復元し、周辺も含めて判定',
+      '間違えやすいタイルを重点的に学習',
+      '合成データで暗い帯状の物体への誤検出を抑制',
     ],
     tech: ['Python', 'PyTorch', 'timm'],
     links: [
@@ -108,11 +129,11 @@ export const works: Work[] = [
     period: '2026',
     category: '講座',
     summary:
-      'DeepLearning 基礎講座の最終課題。視覚障害者が撮影した写真への質問に答える VizWiz データセットで VQA モデルを改良。',
+      '松尾研 DeepLearning 基礎講座の最終課題。視覚障害者が撮影した写真への質問に答える VQA モデルを改良し、リーダーボードで 174 人中 5 位。',
     highlights: [
-      '画像エンコーダを ResNet から SigLIP2 に変更し、アスペクト比を保ったまま文字情報を入力',
+      '画像エンコーダを ResNet から SigLIP2 に変更',
       'テキストエンコーダに ModernBERT を採用',
-      'Cross-Attention で画像とテキストの特徴を統合',
+      'Cross-Attention で画像と質問の特徴を統合',
     ],
     tech: ['Python', 'PyTorch', 'SigLIP2', 'ModernBERT'],
     links: [],
@@ -124,8 +145,8 @@ export const works: Work[] = [
     summary:
       'サークルのチーム開発で作っている、後ろから追ってくる敵から逃げる一人称視点の 3D ホラーランゲーム。',
     highlights: [
-      '和風ホラー・病院などステージごとに雰囲気とギミックを変えた構成',
-      'オブジェクト・スクリプトごとの設計書を書いてから実装するチーム開発',
+      'ステージごとに雰囲気とギミックを変えた構成',
+      '設計書を書いてから実装するチーム開発',
     ],
     tech: ['Unity', 'C#'],
     links: [],
@@ -135,9 +156,9 @@ export const works: Work[] = [
     period: '2025',
     category: 'ハッカソン',
     summary:
-      'フルスタック開発プログラムのハッカソンで、チームでポートフォリオを共有・閲覧できる Web アプリを開発。',
+      '株式会社マイナビの夏インターン「フルスタック開発プログラム」のハッカソンで、ポートフォリオを共有・閲覧できる Web アプリをチームで開発。',
     highlights: [
-      'プロフィールとポートフォリオの一覧・検索・並び替え',
+      'ポートフォリオの一覧・検索・並び替え',
       'いいね機能とページネーション',
     ],
     tech: ['Next.js', 'TypeScript', 'Express', 'Prisma', 'MySQL'],
@@ -149,7 +170,7 @@ export const works: Work[] = [
     category: 'コンペ',
     summary:
       'Playground Series などの過去コンペに取り組み、テーブルデータの予測モデルを作成。',
-    highlights: ['降水・保険料・カロリー消費・肥料推薦など 8 コンペに提出'],
+    highlights: ['降水量や保険料の予測など 8 コンペに提出'],
     tech: ['Python', 'pandas', 'scikit-learn', 'Jupyter'],
     links: [{ kind: 'github', url: 'https://github.com/nakakonakako/kaggle' }],
   },
@@ -160,8 +181,9 @@ export const works: Work[] = [
     summary:
       '高専の卒業研究。アノテーション済みデータが少ない日本手話に対して、BERT による自己教師あり学習で手話認識モデルを改良。',
     highlights: [
-      '動画から取り出したキーポイントで BERT を事前学習し、日本手話で Fine-tuning',
-      'SignBERT+ を参考にモデルを改良し、海外の手話データセットを事前学習に追加',
+      '動画のキーポイントで BERT を事前学習',
+      'SignBERT+ を参考にモデルを改良',
+      '海外の手話データを事前学習に追加',
     ],
     tech: ['Python', 'PyTorch', 'Transformer', 'MediaPipe'],
     links: [
@@ -184,8 +206,8 @@ export const works: Work[] = [
     summary:
       '全日本学生室内飛行ロボットコンテストに向けた VTOL 機の飛行制御プログラム。',
     highlights: [
-      'オープンソースの dRehmFlight をベースに Teensy で姿勢制御',
-      '超音波センサを割り込みで読み取り、高度計測を追加',
+      'dRehmFlight をベースに Teensy で姿勢制御',
+      '超音波センサを割り込みで読み、高度を計測',
     ],
     tech: ['C++', 'Arduino', 'Teensy'],
     links: [
