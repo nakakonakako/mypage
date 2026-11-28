@@ -1,6 +1,14 @@
+// 詳しい内容は各リポジトリの README に任せ、ここには要点と成果の数字だけを書く
 export type WorkLink = {
-  label: string
+  kind: 'site' | 'readme' | 'code'
   url: string
+}
+
+export type WorkResult = {
+  label: string
+  before: string
+  after: string
+  note: string
 }
 
 export type Work = {
@@ -12,6 +20,8 @@ export type Work = {
   highlights: string[]
   tech: string[]
   links: WorkLink[]
+  /** 改善を示す数字（出典のあるものだけ） */
+  result?: WorkResult
   /** 作品ページの PC 版で、年と分類の下に出す模式図 */
   figure?: 'mtann' | 'hand'
 }
@@ -25,7 +35,6 @@ export const works: Work[] = [
     summary:
       '大学の卒業研究。子宮頸がん患者の CT・PET 画像から、リンパ節ごとに転移の有無を推定するモデルの精度向上に取り組んでいる。',
     highlights: [
-      'MTANN・MT-Transformer で、重み分布とパッチサイズの組み合わせを比較',
       'CT と PET の統合方法として Late Fusion・特徴量レベルの統合・Cross-Attention を比較',
       '評価を患者単位の Repeated Nested Cross-Validation に作り直し、検証データの使い回しによる過大評価をなくした',
       'リンパ節の大きさだけを使うモデルを比較の基準に置き、画像モデルが大きさ以上の情報を捉えているかを検証',
@@ -47,10 +56,10 @@ export const works: Work[] = [
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Gemini', 'Docker'],
     links: [
-      { label: 'サイト', url: 'https://receipt.avantgardechan.com' },
+      { kind: 'site', url: 'https://receipt.avantgardechan.com' },
       {
-        label: 'GitHub',
-        url: 'https://github.com/nakakonakako/receipt-manager',
+        kind: 'readme',
+        url: 'https://github.com/nakakonakako/receipt-manager#readme',
       },
     ],
   },
@@ -66,8 +75,11 @@ export const works: Work[] = [
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Docker'],
     links: [
-      { label: 'サイト', url: 'https://memo.avantgardechan.com' },
-      { label: 'GitHub', url: 'https://github.com/nakakonakako/price-memo' },
+      { kind: 'site', url: 'https://memo.avantgardechan.com' },
+      {
+        kind: 'readme',
+        url: 'https://github.com/nakakonakako/price-memo#readme',
+      },
     ],
   },
   {
@@ -77,16 +89,22 @@ export const works: Work[] = [
     summary:
       '富士フイルム AI FDE ハッカソンで、コンクリート壁面画像からPコン跡を検出するモデルを開発。',
     highlights: [
-      'タイル画像から元写真を復元し、周辺領域を含めて学習',
-      '事前学習済みモデルを使わず、複数モデルのアンサンブルで最終提出',
+      'タイル画像から元写真を復元し、周辺領域を含めて判定',
+      '間違えやすいタイルを重点的に学習させ、暗い帯状の物体への誤検出を合成データで抑制',
     ],
     tech: ['Python', 'PyTorch', 'timm'],
     links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/nakakonakako/fujifilm_AIFDE',
+        kind: 'readme',
+        url: 'https://github.com/nakakonakako/fujifilm_AIFDE#readme',
       },
     ],
+    result: {
+      label: 'public スコア',
+      before: '0.871',
+      after: '0.921',
+      note: '初回提出から最終提出まで',
+    },
   },
   {
     title: '画像質問応答（VQA）',
@@ -136,7 +154,7 @@ export const works: Work[] = [
       'Playground Series などの過去コンペに取り組み、テーブルデータの予測モデルを作成。',
     highlights: ['降水・保険料・カロリー消費・肥料推薦など 8 コンペに提出'],
     tech: ['Python', 'pandas', 'scikit-learn', 'Jupyter'],
-    links: [{ label: 'GitHub', url: 'https://github.com/nakakonakako/kaggle' }],
+    links: [{ kind: 'code', url: 'https://github.com/nakakonakako/kaggle' }],
   },
   {
     title: '自己教師あり学習による連続手話認識',
@@ -145,17 +163,22 @@ export const works: Work[] = [
     summary:
       '高専の卒業研究。アノテーション済みデータが少ない日本手話に対して、BERT による自己教師あり学習で手話認識モデルを改良。',
     highlights: [
-      'OpenPose / MediaPipe で抽出したキーポイントを時系列データとして学習',
-      'SignBERT+ を参考に、Gesture Embedding・Positional Encoding・MANO を使った Hand-Aware Decoder を導入',
-      '約 27,000 サンプルの日本手話データで Fine-tuning し、220 種類の孤立手話分類で検証',
+      '動画から取り出したキーポイントで BERT を事前学習し、日本手話で Fine-tuning',
+      'SignBERT+ を参考にモデルを改良し、海外の手話データセットを事前学習に追加',
     ],
     tech: ['Python', 'PyTorch', 'Transformer', 'MediaPipe'],
     links: [
       {
-        label: 'GitHub',
-        url: 'https://github.com/nakakonakako/JapaneseSignBERT',
+        kind: 'readme',
+        url: 'https://github.com/nakakonakako/JapaneseSignBERT#readme',
       },
     ],
+    result: {
+      label: '連続手話の認識率',
+      before: '1.2%',
+      after: '4.5%',
+      note: '先行研究のモデルから、データ拡張後まで',
+    },
     figure: 'hand',
   },
   {
@@ -171,7 +194,7 @@ export const works: Work[] = [
     tech: ['C++', 'Arduino', 'Teensy'],
     links: [
       {
-        label: 'GitHub',
+        kind: 'code',
         url: 'https://github.com/nakakonakako/VTOL-Teensy-FlightController',
       },
     ],
@@ -190,3 +213,9 @@ export const techSummary = Object.entries(
 )
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
   .map(([tech]) => tech)
+
+export const linkLabels: Record<WorkLink['kind'], string> = {
+  site: 'サイトを開く',
+  readme: '詳しくは README',
+  code: 'コードを見る',
+}

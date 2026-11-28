@@ -1,7 +1,8 @@
 ---
 import CategoryFilter from '../shared/CategoryFilter.astro'
 import TechList from '../shared/TechList.astro'
-import { workCategories, works } from '../../data/works'
+import WorkResultLine from '../shared/WorkResultLine.astro'
+import { linkLabels, workCategories, works } from '../../data/works'
 ---
 
 <div data-filter-root class="pt-6">
@@ -27,10 +28,15 @@ import { workCategories, works } from '../../data/works'
         </p>
         <h2 class="mt-1 text-xl font-bold">{work.title}</h2>
         <p class="mt-2 text-[15px] leading-relaxed">{work.summary}</p>
+        {work.result && (
+          <div class="mt-4">
+            <WorkResultLine result={work.result} size="sm" />
+          </div>
+        )}
         <TechList items={work.tech} class="mt-3 text-xs" />
         <details class="group mt-3">
           <summary class="cursor-pointer list-none text-sm text-ai">
-            <span class="group-open:hidden">工夫したことを見る</span>
+            <span class="group-open:hidden">要点を見る</span>
             <span class="hidden group-open:inline">閉じる</span>
           </summary>
           <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-nezumi">
@@ -50,7 +56,7 @@ import { workCategories, works } from '../../data/works'
                 rel="noopener noreferrer"
                 class="rounded border border-ai px-3 py-2 text-sm text-ai active:bg-ai active:text-white"
               >
-                {link.label === 'サイト' ? 'サイトを開く' : 'GitHub で見る'}
+                {linkLabels[link.kind]}
               </a>
             ))}
           </div>

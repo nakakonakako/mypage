@@ -13,7 +13,7 @@ npm run check  # astro check / lint / format / build
 
 ## コンテンツ
 
-- ポートフォリオ: `src/data/works.ts`
+- ポートフォリオ: `src/data/works.ts`（要点と、出典のある成果の数字まで。詳しい内容は各リポジトリの README に書き、`kind: 'readme'` でリンクする）
 - 経歴・修了証: `src/data/profile.ts`
 - アプリへのリンク: `src/data/links.ts`
 - 日記: `content/diary/YYYY-MM-DD.md` を追加すると `/diary` に載る（ビルド時に取り込み）
