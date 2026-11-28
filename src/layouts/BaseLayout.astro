@@ -53,5 +53,30 @@ const pageTitle = title ? `${title} | ${owner.name}` : owner.name
       </main>
       <SpTabBar current={current} />
     </div>
+
+    <script>
+      // .glow の要素にカーソル位置を渡す。マウスなど細かく指せる端末だけ
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let frame = 0
+        document.addEventListener('pointermove', (event) => {
+          cancelAnimationFrame(frame)
+          frame = requestAnimationFrame(() => {
+            const target = (
+              event.target as Element | null
+            )?.closest<HTMLElement>('.glow')
+            if (!target) return
+            const rect = target.getBoundingClientRect()
+            target.style.setProperty(
+              '--glow-x',
+              `${event.clientX - rect.left}px`,
+            )
+            target.style.setProperty(
+              '--glow-y',
+              `${event.clientY - rect.top}px`,
+            )
+          })
+        })
+      }
+    </script>
   </body>
 </html>

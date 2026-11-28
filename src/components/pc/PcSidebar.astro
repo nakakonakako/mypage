@@ -49,7 +49,9 @@ const { current } = Astro.props
             <span
               class:list={[
                 'size-1.5',
-                current === item.key ? 'bg-shu' : 'bg-transparent',
+                current === item.key
+                  ? 'bg-shu [view-transition-name:nav-marker]'
+                  : 'bg-transparent',
               ]}
               aria-hidden="true"
             />
@@ -65,7 +67,12 @@ const { current } = Astro.props
     <ul class="mt-3 space-y-3">
       {apps.map((app) => (
         <li>
-          <a href={app.url} class="group block">
+          <a
+            href={app.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group glow glow-light -mx-3 block rounded px-3 py-1"
+          >
             <span class="text-[15px] group-hover:underline group-hover:underline-offset-4">
               {app.name}
             </span>

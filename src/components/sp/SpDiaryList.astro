@@ -1,4 +1,5 @@
 ---
+import Sentences from '../shared/Sentences.astro'
 import { formatDate } from '../../data/diary'
 import type { DiaryEntry } from '../../data/diary'
 
@@ -27,8 +28,8 @@ const { entries } = Astro.props
             </time>
             <span class="mt-0.5 block text-lg font-bold">{entry.title}</span>
             {entry.summary && (
-              <span class="mt-1 line-clamp-2 text-sm leading-relaxed text-nezumi">
-                {entry.summary}
+              <span class="mt-1 block text-sm leading-relaxed text-nezumi">
+                <Sentences text={entry.summary} />
               </span>
             )}
           </a>

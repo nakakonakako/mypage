@@ -9,7 +9,7 @@ interface Props {
 const { entry, entries } = Astro.props
 ---
 
-<div class="grid grid-cols-[minmax(0,1fr)_16rem] gap-16 xl:grid-cols-[minmax(0,1fr)_20rem]">
+<div class="grid grid-cols-[minmax(0,1fr)_14rem] gap-12 2xl:grid-cols-[minmax(0,1fr)_16rem] 2xl:gap-16">
   <article class="min-w-0">
     <a href="/diary" class="text-sm text-ai underline-offset-4 hover:underline">
       日記の一覧
@@ -20,7 +20,7 @@ const { entry, entries } = Astro.props
       </time>
       <h1 class="mt-2 text-4xl leading-snug font-bold">{entry.title}</h1>
     </header>
-    <div class="prose prose-lg mt-10 max-w-[40em] prose-slate prose-headings:font-bold prose-a:text-ai prose-a:underline-offset-4 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
+    <div class="prose mt-10 2xl:prose-lg max-w-[44em] prose-slate prose-headings:font-bold prose-a:text-ai prose-a:underline-offset-4 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
       <slot />
     </div>
   </article>
