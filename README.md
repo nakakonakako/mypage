@@ -27,6 +27,18 @@ summary: 一覧に出す要約（省略時は本文の最初の段落）
 本文（Markdown / GFM）
 ```
 
+## 日記の公開
+
+日記だけは PR を通さず `main` に直接 push してよい。それ以外の変更は作業ブランチから PR を作る。
+
+```bash
+git switch main && git pull --ff-only
+npm run diary:new        # 今日の下書きを作る
+npm run diary:publish    # content/diary の今日のファイルだけをコミットして main に push
+```
+
+`diary:publish` は、`main` 以外のブランチや、日記以外の変更が混ざっているときは何もせずに止まる。
+
 ## デプロイ
 
 `main` への push で GitHub Actions が GHCR にイメージを push し、VPS の `~/mypage` で
