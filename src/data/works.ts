@@ -12,10 +12,28 @@ export type Work = {
   highlights: string[]
   tech: string[]
   links: WorkLink[]
+  /** 作品ページの PC 版で、年と分類の下に出す模式図 */
+  figure?: 'mtann' | 'hand'
 }
 
 // 新しいものを上に並べる
 export const works: Work[] = [
+  {
+    title: 'CT・PET 画像からのリンパ節転移推定',
+    period: '2026 –',
+    category: '研究',
+    summary:
+      '大学の卒業研究。子宮頸がん患者の CT・PET 画像から、リンパ節ごとに転移の有無を推定するモデルの精度向上に取り組んでいる。',
+    highlights: [
+      'MTANN・MT-Transformer で、重み分布とパッチサイズの組み合わせを比較',
+      'CT と PET の統合方法として Late Fusion・特徴量レベルの統合・Cross-Attention を比較',
+      '評価を患者単位の Repeated Nested Cross-Validation に作り直し、検証データの使い回しによる過大評価をなくした',
+      'リンパ節の大きさだけを使うモデルを比較の基準に置き、画像モデルが大きさ以上の情報を捉えているかを検証',
+    ],
+    tech: ['Python', 'PyTorch', 'MTANN', 'Transformer', '3D CNN', 'Radiomics'],
+    links: [],
+    figure: 'mtann',
+  },
   {
     title: 'AI家計簿',
     period: '2025 –',
@@ -138,6 +156,7 @@ export const works: Work[] = [
         url: 'https://github.com/nakakonakako/JapaneseSignBERT',
       },
     ],
+    figure: 'hand',
   },
   {
     title: 'VTOL フライトコントローラ',

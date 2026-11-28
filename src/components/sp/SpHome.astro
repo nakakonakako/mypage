@@ -1,5 +1,5 @@
 ---
-import HandLandmarks from '../shared/HandLandmarks.astro'
+import MtannWeights from '../shared/MtannWeights.astro'
 import SectionHeading from '../shared/SectionHeading.astro'
 import { works } from '../../data/works'
 import { apps } from '../../data/links'
@@ -16,15 +16,15 @@ const { diary } = Astro.props
   <section class="-mx-5 bg-ai px-5 pb-8 text-white">
     <div class="flex items-end gap-4">
       <h1 class="flex-1 text-[26px] leading-snug font-bold">
-        手話認識の研究と、
+        医用画像の研究と、
         <br />
         Web アプリの個人開発。
       </h1>
-      <HandLandmarks showIndex={false} class="w-20 shrink-0 text-white/80" />
+      <MtannWeights showWindow={false} class="w-20 shrink-0 text-white" />
     </div>
     <p class="mt-4 text-[15px] leading-relaxed text-white/80">
-      三重大学 工学部の 3
-      年生。家計簿と単価比較のアプリを自分で作って使っています。
+      三重大学 工学部の 4
+      年生。医用画像からのリンパ節転移推定を研究しながら、家計簿と単価比較のアプリを自分で作って使っています。
     </p>
   </section>
 

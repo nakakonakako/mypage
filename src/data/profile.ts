@@ -8,7 +8,8 @@ export const education: TimelineItem[] = [
   {
     period: '2025年4月 –',
     title: '三重大学 工学部',
-    detail: '3年次編入',
+    detail:
+      '3年次編入。ヒューマンコンピュータインタラクション研究室で医用画像の研究',
   },
   {
     period: '– 2025年3月',

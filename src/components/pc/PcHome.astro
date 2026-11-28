@@ -1,5 +1,5 @@
 ---
-import HandLandmarks from '../shared/HandLandmarks.astro'
+import MtannWeights from '../shared/MtannWeights.astro'
 import SectionHeading from '../shared/SectionHeading.astro'
 import { works } from '../../data/works'
 import { formatDate } from '../../data/diary'
@@ -15,22 +15,21 @@ const { diary } = Astro.props
   <section class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-16">
     <div class="max-w-[36em]">
       <h1 class="text-4xl leading-snug font-bold xl:text-5xl xl:leading-snug">
-        手話認識の研究と、
+        医用画像の研究と、
         <br />
         Web アプリの個人開発。
       </h1>
       <p class="mt-6 text-lg leading-loose text-nezumi">
-        三重大学 工学部の 3 年生です。豊田高専の卒業研究では、BERT
-        の自己教師あり学習で日本手話を認識するモデルを改良しました。今は家計簿と単価比較のアプリを自分で作り、VPS
+        三重大学 工学部の 4 年生です。卒業研究では、CT・PET
+        画像から子宮頸がんのリンパ節転移を推定するモデルに取り組んでいます。高専では手話認識を研究しました。家計簿と単価比較のアプリを自分で作り、VPS
         で運用しています。
       </p>
     </div>
-    <figure class="w-72 text-ai xl:w-80">
-      <HandLandmarks class="w-full" />
-      <figcaption class="mt-2 text-xs leading-relaxed text-nezumi">
-        MediaPipe で取り出す手の 21 点。
-        <br />
-        卒業研究の手話認識モデルは、これを入力にした
+    <figure class="w-64 text-ai xl:w-72">
+      <MtannWeights class="w-full" />
+      <figcaption class="mt-3 text-xs leading-relaxed text-nezumi">
+        卒業研究で使う MTANN
+        の考え方（模式図）。画像を小領域（点線）に分けて転移らしさを出し、リンパ節（朱の線）の中心に近いほど重く数えて合計する
       </figcaption>
     </figure>
   </section>
