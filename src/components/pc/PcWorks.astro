@@ -20,7 +20,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
       <li
         id={`pc-${work.title}`}
         data-category={work.category}
-        class="grid scroll-mt-8 grid-cols-[8rem_minmax(0,1fr)_15rem] gap-10 border-b border-sen py-9 xl:grid-cols-[9rem_minmax(0,1fr)_18rem]"
+        class="grid scroll-mt-8 grid-cols-[8rem_minmax(0,1fr)] gap-x-10 gap-y-6 border-b border-sen py-9 xl:grid-cols-[9rem_minmax(0,1fr)] 2xl:grid-cols-[9rem_minmax(0,1fr)_18rem]"
       >
         <div class="text-sm">
           <p class="text-sumi tabular-nums">{work.period}</p>
@@ -44,11 +44,13 @@ import { linkLabels, workCategories, works } from '../../data/works'
           </ul>
         </div>
 
-        <div class="text-sm">
-          <p class="text-nezumi">使った技術</p>
-          <TechList items={work.tech} class="mt-1.5 text-sumi" />
+        <div class="col-start-2 flex flex-wrap items-start gap-x-12 gap-y-4 text-sm 2xl:col-start-3 2xl:row-start-1 2xl:block">
+          <div>
+            <p class="text-nezumi">使った技術</p>
+            <TechList items={work.tech} class="mt-1.5 text-sumi" />
+          </div>
           {work.links.length > 0 && (
-            <ul class="mt-5 space-y-2">
+            <ul class="flex gap-6 2xl:mt-5 2xl:block 2xl:space-y-2">
               {work.links.map((link) => (
                 <li>
                   <a
