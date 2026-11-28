@@ -10,7 +10,20 @@ npm run dev     # http://localhost:5175
 npm run check   # lint / format / build
 ```
 
-アプリへのリンクは `src/links.ts` で管理する。
+## コンテンツ
+
+- ポートフォリオ: `src/data/works.ts`
+- アプリへのリンク: `src/data/links.ts`
+- 日記: `content/diary/YYYY-MM-DD.md` を追加すると `/diary` に載る（ビルド時に取り込み）
+
+```markdown
+---
+title: タイトル
+summary: 一覧に出す要約（省略時は本文の最初の段落）
+---
+
+本文（Markdown / GFM）
+```
 
 ## デプロイ
 
