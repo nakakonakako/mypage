@@ -1,8 +1,6 @@
 ---
 import CategoryFilter from '../shared/CategoryFilter.astro'
 import TechList from '../shared/TechList.astro'
-import HandLandmarks from '../shared/HandLandmarks.astro'
-import MtannWeights from '../shared/MtannWeights.astro'
 import WorkResultLine from '../shared/WorkResultLine.astro'
 import { linkLabels, workCategories, works } from '../../data/works'
 ---
@@ -28,12 +26,6 @@ import { linkLabels, workCategories, works } from '../../data/works'
         <div class="text-sm">
           <p class="text-sumi tabular-nums">{work.period}</p>
           <p class="mt-1 text-nezumi">{work.category}</p>
-          {work.figure === 'mtann' && (
-            <MtannWeights class="mt-6 w-24 text-ai" />
-          )}
-          {work.figure === 'hand' && (
-            <HandLandmarks showIndex={false} class="mt-6 w-24 text-ai" />
-          )}
         </div>
 
         <div class="max-w-[42em]">

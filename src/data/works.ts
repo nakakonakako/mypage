@@ -22,8 +22,6 @@ export type Work = {
   links: WorkLink[]
   /** 改善を示す数字（出典のあるものだけ） */
   result?: WorkResult
-  /** 作品ページの PC 版で、年と分類の下に出す模式図 */
-  figure?: 'mtann' | 'hand'
 }
 
 // 新しいものを上に並べる
@@ -41,7 +39,6 @@ export const works: Work[] = [
     ],
     tech: ['Python', 'PyTorch', 'MTANN', 'Transformer', '3D CNN', 'Radiomics'],
     links: [],
-    figure: 'mtann',
   },
   {
     title: 'AI家計簿',
@@ -179,7 +176,6 @@ export const works: Work[] = [
       after: '4.5%',
       note: '先行研究のモデルから、データ拡張後まで',
     },
-    figure: 'hand',
   },
   {
     title: 'VTOL フライトコントローラ',
