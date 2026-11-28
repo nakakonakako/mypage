@@ -14,7 +14,7 @@ function Home() {
           nakakonakako
         </h1>
         <p className="mt-3 leading-relaxed text-stone-600">
-          Web アプリや機械学習まわりのものを作っています。
+          情報工学を学びながら、Web アプリや機械学習まわりのものを作っています。
           <br className="hidden sm:inline" />
           作ったものと、日々やったことをここにまとめています。
         </p>

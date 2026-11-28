@@ -13,6 +13,7 @@ npm run check   # lint / format / build
 ## コンテンツ
 
 - ポートフォリオ: `src/data/works.ts`
+- 経歴・修了証: `src/data/profile.ts`
 - アプリへのリンク: `src/data/links.ts`
 - 日記: `content/diary/YYYY-MM-DD.md` を追加すると `/diary` に載る（ビルド時に取り込み）
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const navItems = [
+  { to: '/about', label: 'About' },
   { to: '/works', label: 'Works' },
   { to: '/diary', label: 'Diary' },
 ]

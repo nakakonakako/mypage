@@ -6,7 +6,8 @@ export type WorkLink = {
 export type Work = {
   title: string
   period: string
-  category: 'Web アプリ' | '研究' | 'コンペ' | 'ツール'
+  category:
+    'Web アプリ' | '研究' | 'コンペ' | 'ハッカソン' | '講座' | '部活・サークル'
   summary: string
   highlights: string[]
   tech: string[]
@@ -70,21 +71,89 @@ export const works: Work[] = [
     ],
   },
   {
-    title: 'JapaneseSignBERT',
+    title: '画像質問応答（VQA）',
+    period: '2026',
+    category: '講座',
+    summary:
+      'DeepLearning 基礎講座の最終課題。視覚障害者が撮影した写真への質問に答える VizWiz データセットで VQA モデルを改良。',
+    highlights: [
+      '画像エンコーダを ResNet から SigLIP2 に変更し、アスペクト比を保ったまま文字情報を入力',
+      'テキストエンコーダに ModernBERT を採用',
+      'Cross-Attention で画像とテキストの特徴を統合',
+    ],
+    tech: ['Python', 'PyTorch', 'SigLIP2', 'ModernBERT'],
+    links: [],
+  },
+  {
+    title: 'RunGame',
     period: '2025',
+    category: '部活・サークル',
+    summary:
+      'サークルのチーム開発で作っている、後ろから追ってくる敵から逃げる一人称視点の 3D ホラーランゲーム。',
+    highlights: [
+      '和風ホラー・病院などステージごとに雰囲気とギミックを変えた構成',
+      'オブジェクト・スクリプトごとの設計書を書いてから実装するチーム開発',
+    ],
+    tech: ['Unity', 'C#'],
+    links: [],
+  },
+  {
+    title: 'ポートフォリオ共有アプリ',
+    period: '2025',
+    category: 'ハッカソン',
+    summary:
+      'フルスタック開発プログラムのハッカソンで、チームでポートフォリオを共有・閲覧できる Web アプリを開発。',
+    highlights: [
+      'プロフィールとポートフォリオの一覧・検索・並び替え',
+      'いいね機能とページネーション',
+    ],
+    tech: ['Next.js', 'TypeScript', 'Express', 'Prisma', 'MySQL'],
+    links: [],
+  },
+  {
+    title: 'Kaggle',
+    period: '2025',
+    category: 'コンペ',
+    summary:
+      'Playground Series などの過去コンペに取り組み、テーブルデータの予測モデルを作成。',
+    highlights: ['降水・保険料・カロリー消費・肥料推薦など 8 コンペに提出'],
+    tech: ['Python', 'pandas', 'scikit-learn', 'Jupyter'],
+    links: [{ label: 'GitHub', url: 'https://github.com/nakakonakako/kaggle' }],
+  },
+  {
+    title: '自己教師あり学習による連続手話認識',
+    period: '2024 – 2025',
     category: '研究',
     summary:
-      'SignBERT+ を参考にした、自己教師あり学習による日本手話の認識モデル。',
+      '高専の卒業研究。アノテーション済みデータが少ない日本手話に対して、BERT による自己教師あり学習で手話認識モデルを改良。',
     highlights: [
       'OpenPose / MediaPipe で抽出したキーポイントを時系列データとして学習',
-      'Frame-MLM・Point-MLM による事前学習と、日本手話データでの Fine-tuning',
-      'Graph Convolution や Hand-Aware Decoder によるモデル改良',
+      'SignBERT+ を参考に、Gesture Embedding・Positional Encoding・MANO を使った Hand-Aware Decoder を導入',
+      '約 27,000 サンプルの日本手話データで Fine-tuning し、220 種類の孤立手話分類で検証',
     ],
     tech: ['Python', 'PyTorch', 'Transformer', 'MediaPipe'],
     links: [
       {
         label: 'GitHub',
         url: 'https://github.com/nakakonakako/JapaneseSignBERT',
+      },
+    ],
+  },
+  {
+    title: 'VTOL フライトコントローラ',
+    period: '2023',
+    category: '部活・サークル',
+    summary:
+      '全日本学生室内飛行ロボットコンテストに向けた VTOL 機の飛行制御プログラム。',
+    highlights: [
+      'オープンソースの dRehmFlight をベースに Teensy で姿勢制御',
+      '超音波センサを割り込みで読み取り、高度計測を追加',
+    ],
+    tech: ['C++', 'Arduino', 'Teensy'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/nakakonakako/VTOL-Teensy-FlightController',
       },
     ],
   },
