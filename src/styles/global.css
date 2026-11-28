@@ -26,6 +26,47 @@ body {
   color: var(--color-sumi);
 }
 
+/* 文末の 1 語だけが次の行に残るのを避ける */
+@layer base {
+  p,
+  li {
+    text-wrap-style: pretty;
+  }
+}
+
+/* カーソルの位置にうっすら光を当てる。位置は BaseLayout のスクリプトが --glow-x/y に入れる */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    32rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in oklab, var(--color-ai) 8%, transparent),
+    transparent 70%
+  );
+}
+.glow-light::before {
+  background: radial-gradient(
+    12rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgb(255 255 255 / 0.12),
+    transparent 70%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow:hover::before {
+    opacity: 1;
+  }
+}
+
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {

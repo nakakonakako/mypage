@@ -21,7 +21,12 @@ import { apps } from '../../data/links'
     <ul>
       {apps.map((app) => (
         <li class="border-b border-sen">
-          <a href={app.url} class="block py-3.5">
+          <a
+            href={app.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block py-3.5"
+          >
             <span class="font-bold text-ai">{app.name}</span>
             <span class="mt-0.5 block text-sm text-nezumi">
               {app.description}
