@@ -11,6 +11,17 @@ npm run dev    # http://localhost:5175
 npm run check  # astro check / lint / format / build
 ```
 
+### スマホなど別の端末で確認する
+
+デプロイ前の画面は、Tailscale Serve で tailnet 内だけに公開して確認する。インターネットには公開しない。
+
+```bash
+npm run dev
+tailscale serve --bg --https=10000 http://localhost:5175  # Windows 側で一度だけ
+```
+
+tailnet 内の端末から `https://<この PC>.<tailnet>.ts.net:10000` を開く。止めるときは `tailscale serve --https=10000 off`。
+
 ## コンテンツ
 
 - ポートフォリオ: `src/data/works.ts`（要点と、出典のある成果の数字まで。詳しい内容は各リポジトリの README に書き、`kind: 'readme'` でリンクする）
