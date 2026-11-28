@@ -1,7 +1,8 @@
 ---
+import BrandIcon from '../shared/BrandIcon.astro'
 import { navItems } from '../../data/nav'
 import type { NavKey } from '../../data/nav'
-import { apps, profileLinks } from '../../data/links'
+import { apps, owner, socials } from '../../data/links'
 
 interface Props {
   current?: NavKey
@@ -10,11 +11,28 @@ const { current } = Astro.props
 ---
 
 <aside class="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-ai px-8 pt-12 pb-8 text-white xl:w-72">
-  <a href="/" class="text-2xl font-bold">
-    nakakonakako
+  <a href="/" class="block">
+    <span class="block text-2xl font-bold">{owner.name}</span>
+    <span class="mt-1 block text-sm text-white/65">{owner.handle}</span>
   </a>
 
-  <nav class="mt-14" aria-label="メイン">
+  <ul class="mt-6 flex gap-2">
+    {socials.map((social) => (
+      <li>
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 rounded border border-white/35 px-3 py-1.5 text-sm hover:border-white hover:bg-white hover:text-ai"
+        >
+          <BrandIcon name={social.kind} />
+          {social.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <nav class="mt-12" aria-label="メイン">
     <ul class="space-y-1">
       {navItems.map((item) => (
         <li>
@@ -42,7 +60,7 @@ const { current } = Astro.props
     </ul>
   </nav>
 
-  <div class="mt-14">
+  <div class="mt-12">
     <p class="text-sm text-white/60">運用中のアプリ</p>
     <ul class="mt-3 space-y-3">
       {apps.map((app) => (
@@ -60,19 +78,7 @@ const { current } = Astro.props
     </ul>
   </div>
 
-  <div class="mt-auto space-y-2 text-sm">
-    {profileLinks.map((link) => (
-      <a
-        href={link.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block text-white/75 hover:text-white"
-      >
-        {link.label}
-      </a>
-    ))}
-    <p class="text-xs text-white/45">
-      © {new Date().getFullYear()} nakakonakako
-    </p>
-  </div>
+  <p class="mt-auto text-xs text-white/45">
+    {`© ${new Date().getFullYear()} ${owner.name}`}
+  </p>
 </aside>

@@ -7,6 +7,7 @@ import PcSidebar from '../components/pc/PcSidebar.astro'
 import SpHeader from '../components/sp/SpHeader.astro'
 import SpTabBar from '../components/sp/SpTabBar.astro'
 import type { NavKey } from '../data/nav'
+import { owner } from '../data/links'
 
 interface Props {
   title?: string
@@ -16,10 +17,10 @@ interface Props {
 
 const {
   title,
-  description = 'nakakonakako の個人ページ。作ったものと、日々やったことの記録。',
+  description = `${owner.name}の個人サイト。研究、作品、日々の記録`,
   current,
 } = Astro.props
-const pageTitle = title ? `${title} | nakakonakako` : 'nakakonakako'
+const pageTitle = title ? `${title} | ${owner.name}` : owner.name
 ---
 
 <!doctype html>

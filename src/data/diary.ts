@@ -31,10 +31,7 @@ export async function getDiaryEntries(): Promise<DiaryEntry[]> {
 
 export function formatDate(date: string) {
   const [year, month, day] = date.split('-').map(Number)
-  const weekday = ['日', '月', '火', '水', '木', '金', '土'][
-    new Date(Date.UTC(year, month - 1, day)).getUTCDay()
-  ]
-  return `${year}年${month}月${day}日（${weekday}）`
+  return `${year}年${month}月${day}日`
 }
 
 export function formatShortDate(date: string) {

@@ -39,6 +39,6 @@ export const certificates: TimelineItem[] = [
 export const courses: string[] = [
   'DeepLearning 基礎講座',
   'GCI データサイエンス講座',
-  'Physical AI（知能ロボティクス）講座',
+  'Physical AI 講座',
   'AI エンジニアリング実践講座',
 ]

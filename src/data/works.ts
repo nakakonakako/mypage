@@ -1,6 +1,6 @@
 // 詳しい内容は各リポジトリの README に任せ、ここには要点と成果の数字だけを書く
 export type WorkLink = {
-  kind: 'site' | 'readme' | 'code'
+  kind: 'site' | 'github'
   url: string
 }
 
@@ -20,7 +20,7 @@ export type Work = {
   highlights: string[]
   tech: string[]
   links: WorkLink[]
-  /** 改善を示す数字（出典のあるものだけ） */
+  /** 改善を示す数字。出典のあるものだけ */
   result?: WorkResult
 }
 
@@ -55,8 +55,8 @@ export const works: Work[] = [
     links: [
       { kind: 'site', url: 'https://receipt.avantgardechan.com' },
       {
-        kind: 'readme',
-        url: 'https://github.com/nakakonakako/receipt-manager#readme',
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/receipt-manager',
       },
     ],
   },
@@ -74,8 +74,8 @@ export const works: Work[] = [
     links: [
       { kind: 'site', url: 'https://memo.avantgardechan.com' },
       {
-        kind: 'readme',
-        url: 'https://github.com/nakakonakako/price-memo#readme',
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/price-memo',
       },
     ],
   },
@@ -92,8 +92,8 @@ export const works: Work[] = [
     tech: ['Python', 'PyTorch', 'timm'],
     links: [
       {
-        kind: 'readme',
-        url: 'https://github.com/nakakonakako/fujifilm_AIFDE#readme',
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/fujifilm_AIFDE',
       },
     ],
     result: {
@@ -104,7 +104,7 @@ export const works: Work[] = [
     },
   },
   {
-    title: '画像質問応答（VQA）',
+    title: 'VizWiz の画像質問応答',
     period: '2026',
     category: '講座',
     summary:
@@ -151,7 +151,7 @@ export const works: Work[] = [
       'Playground Series などの過去コンペに取り組み、テーブルデータの予測モデルを作成。',
     highlights: ['降水・保険料・カロリー消費・肥料推薦など 8 コンペに提出'],
     tech: ['Python', 'pandas', 'scikit-learn', 'Jupyter'],
-    links: [{ kind: 'code', url: 'https://github.com/nakakonakako/kaggle' }],
+    links: [{ kind: 'github', url: 'https://github.com/nakakonakako/kaggle' }],
   },
   {
     title: '自己教師あり学習による連続手話認識',
@@ -166,8 +166,8 @@ export const works: Work[] = [
     tech: ['Python', 'PyTorch', 'Transformer', 'MediaPipe'],
     links: [
       {
-        kind: 'readme',
-        url: 'https://github.com/nakakonakako/JapaneseSignBERT#readme',
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/JapaneseSignBERT',
       },
     ],
     result: {
@@ -190,7 +190,7 @@ export const works: Work[] = [
     tech: ['C++', 'Arduino', 'Teensy'],
     links: [
       {
-        kind: 'code',
+        kind: 'github',
         url: 'https://github.com/nakakonakako/VTOL-Teensy-FlightController',
       },
     ],
@@ -211,7 +211,6 @@ export const techSummary = Object.entries(
   .map(([tech]) => tech)
 
 export const linkLabels: Record<WorkLink['kind'], string> = {
-  site: 'サイトを開く',
-  readme: '詳しくは README',
-  code: 'コードを見る',
+  site: 'サイト',
+  github: 'GitHub',
 }
