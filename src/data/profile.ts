@@ -7,7 +7,7 @@ export type TimelineItem = {
 export const education: TimelineItem[] = [
   {
     period: '2025年4月 –',
-    title: '三重大学 工学部',
+    title: '三重大学 工学部 総合工学科 情報工学コース',
     detail:
       '3年次編入。ヒューマンコンピュータインタラクション研究室で医用画像の研究',
   },
