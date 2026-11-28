@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import PcDiaryDetail from '../../components/pc/PcDiaryDetail.astro'
 import SpDiaryDetail from '../../components/sp/SpDiaryDetail.astro'
-import { getDiaryEntries } from '../../data/diary'
+import { getDiaryEntries, keepSentences } from '../../data/diary'
 
 export async function getStaticPaths() {
   const entries = await getCollection('diary')
@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props
 const { Content } = await render(entry)
+const html = entry.rendered ? keepSentences(entry.rendered.html) : undefined
 const entries = await getDiaryEntries()
 const index = entries.findIndex((item) => item.id === entry.id)
 const current = entries[index]
@@ -22,7 +23,7 @@ const current = entries[index]
 
 <BaseLayout title={current.title} description={current.summary} current="diary">
   <PcDiaryDetail slot="pc" entry={current} entries={entries}>
-    <Content />
+    {html ? <Fragment set:html={html} /> : <Content />}
   </PcDiaryDetail>
   <SpDiaryDetail
     slot="sp"
@@ -30,6 +31,6 @@ const current = entries[index]
     newer={entries[index - 1]}
     older={entries[index + 1]}
   >
-    <Content />
+    {html ? <Fragment set:html={html} /> : <Content />}
   </SpDiaryDetail>
 </BaseLayout>

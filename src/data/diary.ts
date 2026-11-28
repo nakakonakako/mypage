@@ -29,6 +29,22 @@ export async function getDiaryEntries(): Promise<DiaryEntry[]> {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
+// 文の途中で行が分かれにくいよう、句点ごとに分ける
+export function splitSentences(text: string) {
+  return text.match(/[^。]+。?/g) ?? []
+}
+
+// リンクやコードを含まない段落だけ、文ごとの inline-block にする
+export function keepSentences(html: string) {
+  return html.replace(
+    /<p>([^<]+)<\/p>/g,
+    (_, text: string) =>
+      `<p>${splitSentences(text)
+        .map((sentence) => `<span class="inline-block">${sentence}</span>`)
+        .join('')}</p>`,
+  )
+}
+
 export function formatDate(date: string) {
   const [year, month, day] = date.split('-').map(Number)
   return `${year}年${month}月${day}日`

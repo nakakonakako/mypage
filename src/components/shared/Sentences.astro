@@ -1,0 +1,12 @@
+---
+import { splitSentences } from '../../data/diary'
+
+interface Props {
+  text: string
+}
+const sentences = splitSentences(Astro.props.text)
+---
+
+{sentences.map((sentence) => (
+  <span class="inline-block">{sentence}</span>
+))}
