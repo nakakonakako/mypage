@@ -49,7 +49,9 @@ const { current } = Astro.props
             <span
               class:list={[
                 'size-1.5',
-                current === item.key ? 'bg-shu' : 'bg-transparent',
+                current === item.key
+                  ? 'bg-shu [view-transition-name:nav-marker]'
+                  : 'bg-transparent',
               ]}
               aria-hidden="true"
             />
