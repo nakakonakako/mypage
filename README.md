@@ -1,6 +1,6 @@
 # mypage
 
-個人ホームページ（Astro + Tailwind CSS の静的サイト）。PC 版（`lg` 以上）とスマホ版は `src/components/pc` / `src/components/sp` に分けて実装している。
+個人ホームページ（Astro + Tailwind CSS の静的サイト）。デザイン方針は `DESIGN.md`。PC 版（`lg` 以上）とスマホ版は `src/components/pc` / `src/components/sp` に分けて実装している。
 
 ## 開発
 

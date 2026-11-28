@@ -1,5 +1,4 @@
 ---
-import NavIcon from '../shared/NavIcon.astro'
 import { navItems } from '../../data/nav'
 import type { NavKey } from '../../data/nav'
 import { apps, profileLinks } from '../../data/links'
@@ -10,51 +9,55 @@ interface Props {
 const { current } = Astro.props
 ---
 
-<aside class="sticky top-0 flex h-screen w-72 shrink-0 flex-col border-r border-stone-200 bg-white/60 px-7 py-10 xl:w-80">
-  <a href="/" class="block">
-    <span class="text-2xl font-bold tracking-tight">nakakonakako</span>
+<aside class="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-ai px-8 pt-12 pb-8 text-white xl:w-72">
+  <a href="/" class="text-2xl font-bold">
+    nakakonakako
   </a>
-  <p class="mt-3 text-sm leading-relaxed text-stone-600">
-    情報工学を学びながら、Web アプリと機械学習まわりのものを作っています。
+  <p class="mt-2 text-sm leading-relaxed text-white/75">
+    手話認識の研究と、
+    <br />
+    Web アプリの個人開発
   </p>
 
-  <nav class="mt-10 flex flex-col gap-1" aria-label="メイン">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        aria-current={current === item.key ? 'page' : undefined}
-        class:list={[
-          'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition',
-          current === item.key
-            ? 'bg-stone-900 font-medium text-white'
-            : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900',
-        ]}
-      >
-        <NavIcon name={item.key} class="size-4.5" />
-        {item.label}
-      </a>
-    ))}
-  </nav>
-
-  <div class="mt-10">
-    <p class="px-3 text-xs font-semibold tracking-[0.18em] text-stone-400 uppercase">
-      Apps
-    </p>
-    <ul class="mt-2 flex flex-col gap-1">
-      {apps.map((app) => (
+  <nav class="mt-14" aria-label="メイン">
+    <ul class="space-y-1">
+      {navItems.map((item) => (
         <li>
           <a
-            href={app.url}
-            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+            href={item.href}
+            aria-current={current === item.key ? 'page' : undefined}
+            class:list={[
+              'flex items-center gap-3 py-1.5 text-[15px]',
+              current === item.key
+                ? 'font-bold text-white'
+                : 'text-white/70 hover:text-white',
+            ]}
           >
             <span
-              class="size-2 rounded-full"
-              style={{ backgroundColor: app.accent }}
+              class:list={[
+                'size-1.5',
+                current === item.key ? 'bg-shu' : 'bg-transparent',
+              ]}
               aria-hidden="true"
             />
-            {app.name}
-            <span class="ml-auto text-stone-400" aria-hidden="true">
-              ↗
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="mt-14">
+    <p class="text-sm text-white/60">運用中のアプリ</p>
+    <ul class="mt-3 space-y-3">
+      {apps.map((app) => (
+        <li>
+          <a href={app.url} class="group block">
+            <span class="text-[15px] group-hover:underline group-hover:underline-offset-4">
+              {app.name}
+            </span>
+            <span class="block text-xs text-white/55">
+              {new URL(app.url).host}
             </span>
           </a>
         </li>
@@ -62,18 +65,18 @@ const { current } = Astro.props
     </ul>
   </div>
 
-  <div class="mt-auto space-y-3 px-3 text-sm">
+  <div class="mt-auto space-y-2 text-sm">
     {profileLinks.map((link) => (
       <a
         href={link.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="block text-stone-500 hover:text-stone-900"
+        class="block text-white/75 hover:text-white"
       >
-        {link.label} ↗
+        {link.label}
       </a>
     ))}
-    <p class="text-xs text-stone-400">
+    <p class="text-xs text-white/45">
       © {new Date().getFullYear()} nakakonakako
     </p>
   </div>

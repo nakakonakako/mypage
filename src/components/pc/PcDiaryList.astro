@@ -17,52 +17,42 @@ const months = Object.entries(
 ---
 
 <div>
-  <header>
-    <h1 class="text-4xl font-bold tracking-tight">Diary</h1>
-    <p class="mt-3 text-stone-600">
-      今日やったことの記録（{entries.length} 件）
-    </p>
+  <header class="border-b border-sumi pb-6">
+    <h1 class="text-4xl font-bold">日記</h1>
+    <p class="mt-3 text-nezumi">その日にやったことの記録</p>
   </header>
 
   {entries.length === 0 ? (
-    <p class="mt-10 text-sm text-stone-500">まだ記事がありません。</p>
+    <p class="mt-10 text-nezumi">まだ書いていません。</p>
   ) : (
-    <div class="mt-10 space-y-12">
-      {months.map(([month, items]) => (
-        <section class="grid grid-cols-[10rem_1fr] gap-10">
-          <h2 class="pt-5 text-sm font-semibold text-stone-500 tabular-nums">
-            {month.replace('-', '年')}月
-          </h2>
-          <ul class="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white shadow-sm">
-            {items.map((entry) => (
-              <li>
-                <a
-                  href={`/diary/${entry.id}`}
-                  class="grid grid-cols-[11rem_1fr_auto] items-baseline gap-8 px-7 py-5 transition hover:bg-stone-50"
+    months.map(([month, items]) => (
+      <section class="grid grid-cols-[8rem_minmax(0,1fr)] gap-10 border-b border-sen py-8">
+        <h2 class="text-lg font-bold tabular-nums">
+          {Number(month.slice(0, 4))}年{Number(month.slice(5))}月
+        </h2>
+        <ul class="space-y-7">
+          {items.map((entry) => (
+            <li>
+              <a href={`/diary/${entry.id}`} class="group block max-w-[44em]">
+                <time
+                  datetime={entry.date}
+                  class="text-sm text-nezumi tabular-nums"
                 >
-                  <time
-                    datetime={entry.date}
-                    class="text-sm text-stone-500 tabular-nums"
-                  >
-                    {formatDate(entry.date)}
-                  </time>
-                  <span>
-                    <span class="text-lg font-semibold">{entry.title}</span>
-                    {entry.summary && (
-                      <span class="mt-1 block text-sm leading-relaxed text-stone-600">
-                        {entry.summary}
-                      </span>
-                    )}
+                  {formatDate(entry.date)}
+                </time>
+                <span class="mt-1 block text-xl font-bold group-hover:text-ai">
+                  {entry.title}
+                </span>
+                {entry.summary && (
+                  <span class="mt-1.5 block leading-relaxed text-nezumi">
+                    {entry.summary}
                   </span>
-                  <span class="text-stone-400" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
   )}
 </div>

@@ -8,28 +8,26 @@ interface Props {
 const { items, wide = false } = Astro.props
 ---
 
-<ol class="divide-y divide-stone-200 border-y border-stone-200">
+<ol>
   {items.map((item) => (
     <li
       class:list={[
-        'flex gap-1',
-        wide ? 'flex-row gap-8 py-4' : 'flex-col py-3',
+        'border-b border-sen',
+        wide ? 'grid grid-cols-[9rem_1fr] gap-6 py-4' : 'py-3',
       ]}
     >
       <span
         class:list={[
-          'shrink-0 text-stone-500 tabular-nums',
-          wide ? 'w-32 text-sm' : 'text-xs',
+          'text-nezumi tabular-nums',
+          wide ? 'text-sm' : 'block text-xs',
         ]}
       >
         {item.period}
       </span>
-      <span>
-        <span class:list={['font-medium', !wide && 'text-[15px]']}>
-          {item.title}
-        </span>
+      <span class:list={[!wide && 'mt-0.5 block']}>
+        <span class="font-medium">{item.title}</span>
         {item.detail && (
-          <span class="mt-0.5 block text-sm text-stone-600">{item.detail}</span>
+          <span class="mt-0.5 block text-sm text-nezumi">{item.detail}</span>
         )}
       </span>
     </li>

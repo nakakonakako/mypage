@@ -1,20 +1,34 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* 色と文字の方針は DESIGN.md を参照 */
 @theme {
-  --color-canvas: #f6f4f0;
-  --color-ink: #1c1917;
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --color-ai: #165e83;
+  --color-ai-deep: #0f4864;
+  --color-shu: #e95f2b;
+  --color-sumi: #1f2a30;
+  --color-nezumi: #5f6b72;
+  --color-sen: #d8dde0;
+  --color-kami: #fafbfa;
+  --font-sans: 'IBM Plex Sans JP', system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'palt' 0;
+  line-break: strict;
+  word-break: auto-phrase;
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--color-kami);
+  color: var(--color-sumi);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-shu);
+  outline-offset: 2px;
 }

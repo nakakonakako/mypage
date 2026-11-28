@@ -1,48 +1,36 @@
 ---
 import SectionHeading from '../shared/SectionHeading.astro'
-import Tag from '../shared/Tag.astro'
+import TechList from '../shared/TechList.astro'
 import Timeline from '../shared/Timeline.astro'
 import { certificates, courses, education } from '../../data/profile'
 import { techSummary } from '../../data/works'
 ---
 
-<div class="space-y-9 pt-6">
+<div class="space-y-10 pt-6">
   <header>
-    <h1 class="text-2xl font-bold tracking-tight">About</h1>
-    <p class="mt-2 text-[15px] leading-relaxed text-stone-600">
-      情報工学を専攻する学生です。機械学習の研究と、個人での Web
-      アプリ開発をしています。
+    <h1 class="text-2xl font-bold">自己紹介</h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-nezumi">
+      情報工学を専攻しています。機械学習の研究と、Web
+      アプリの設計からデプロイまでを一人でやっています。
     </p>
   </header>
-
   <section>
-    <SectionHeading>Education</SectionHeading>
-    <div class="mt-3">
-      <Timeline items={education} />
-    </div>
+    <SectionHeading>学歴</SectionHeading>
+    <Timeline items={education} />
   </section>
-
   <section>
-    <SectionHeading>Certificates</SectionHeading>
-    <div class="mt-3">
-      <Timeline items={certificates} />
-    </div>
+    <SectionHeading>修了した講座</SectionHeading>
+    <Timeline items={certificates} />
   </section>
-
   <section>
-    <SectionHeading>Skills</SectionHeading>
-    <div class="mt-3 flex flex-wrap gap-1">
-      {techSummary.map((tech) => (
-        <Tag class="text-[11px]">{tech}</Tag>
-      ))}
-    </div>
+    <SectionHeading>作品で使った技術</SectionHeading>
+    <TechList items={techSummary} class="mt-3 text-sumi" />
   </section>
-
   <section>
-    <SectionHeading>Courses</SectionHeading>
-    <ul class="mt-3 space-y-1.5 text-sm text-stone-700">
+    <SectionHeading>受講した講座</SectionHeading>
+    <ul>
       {courses.map((course) => (
-        <li>・{course}</li>
+        <li class="border-b border-sen py-2.5 text-[15px]">{course}</li>
       ))}
     </ul>
   </section>

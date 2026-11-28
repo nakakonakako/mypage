@@ -11,40 +11,30 @@ const { entry, newer, older } = Astro.props
 ---
 
 <article class="pt-5">
-  <a href="/diary" class="text-sm text-stone-500">
-    ← Diary
+  <a href="/diary" class="text-sm text-ai">
+    日記の一覧
   </a>
-  <header class="mt-4">
-    <time datetime={entry.date} class="text-xs text-stone-500 tabular-nums">
+  <header class="mt-4 border-b border-sumi pb-4">
+    <time datetime={entry.date} class="text-xs text-nezumi tabular-nums">
       {formatDate(entry.date)}
     </time>
-    <h1 class="mt-1 text-2xl leading-snug font-bold tracking-tight">
-      {entry.title}
-    </h1>
+    <h1 class="mt-1 text-2xl leading-snug font-bold">{entry.title}</h1>
   </header>
-  <div class="prose prose-stone mt-6 prose-headings:tracking-tight prose-code:before:content-none prose-code:after:content-none">
+  <div class="prose mt-6 prose-slate prose-headings:font-bold prose-a:text-ai prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
     <slot />
   </div>
 
-  <nav class="mt-12 grid grid-cols-2 gap-3 text-sm">
-    {older ? (
-      <a
-        href={`/diary/${older.id}`}
-        class="rounded-xl border border-stone-200 bg-white p-3"
-      >
-        <span class="text-xs text-stone-500">← 前の記事</span>
-        <span class="mt-1 line-clamp-2">{older.title}</span>
-      </a>
-    ) : (
-      <span />
-    )}
+  <nav class="mt-12 border-t border-sen text-sm">
     {newer && (
-      <a
-        href={`/diary/${newer.id}`}
-        class="rounded-xl border border-stone-200 bg-white p-3 text-right"
-      >
-        <span class="text-xs text-stone-500">次の記事 →</span>
-        <span class="mt-1 line-clamp-2">{newer.title}</span>
+      <a href={`/diary/${newer.id}`} class="block border-b border-sen py-3">
+        <span class="text-xs text-nezumi">次の日</span>
+        <span class="mt-0.5 block">{newer.title}</span>
+      </a>
+    )}
+    {older && (
+      <a href={`/diary/${older.id}`} class="block border-b border-sen py-3">
+        <span class="text-xs text-nezumi">前の日</span>
+        <span class="mt-0.5 block">{older.title}</span>
       </a>
     )}
   </nav>
