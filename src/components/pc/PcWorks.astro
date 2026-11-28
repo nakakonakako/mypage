@@ -1,0 +1,23 @@
+---
+import CategoryFilter from '../shared/CategoryFilter.astro'
+import PcWorkCard from './PcWorkCard.astro'
+import { workCategories, works } from '../../data/works'
+---
+
+<div data-filter-root>
+  <header class="flex items-end justify-between gap-8">
+    <div>
+      <h1 class="text-4xl font-bold tracking-tight">Works</h1>
+      <p class="mt-3 text-stone-600">
+        作ったもの・取り組んだもの（{works.length} 件）
+      </p>
+    </div>
+    <CategoryFilter categories={workCategories} class="flex-wrap justify-end" />
+  </header>
+
+  <div class="mt-10 grid grid-cols-2 gap-6 2xl:grid-cols-3">
+    {works.map((work) => (
+      <PcWorkCard work={work} />
+    ))}
+  </div>
+</div>

@@ -1,0 +1,51 @@
+---
+import { formatDate } from '../../data/diary'
+import type { DiaryEntry } from '../../data/diary'
+
+interface Props {
+  entry: DiaryEntry
+  newer?: DiaryEntry
+  older?: DiaryEntry
+}
+const { entry, newer, older } = Astro.props
+---
+
+<article class="pt-5">
+  <a href="/diary" class="text-sm text-stone-500">
+    ← Diary
+  </a>
+  <header class="mt-4">
+    <time datetime={entry.date} class="text-xs text-stone-500 tabular-nums">
+      {formatDate(entry.date)}
+    </time>
+    <h1 class="mt-1 text-2xl leading-snug font-bold tracking-tight">
+      {entry.title}
+    </h1>
+  </header>
+  <div class="prose prose-stone mt-6 prose-headings:tracking-tight prose-code:before:content-none prose-code:after:content-none">
+    <slot />
+  </div>
+
+  <nav class="mt-12 grid grid-cols-2 gap-3 text-sm">
+    {older ? (
+      <a
+        href={`/diary/${older.id}`}
+        class="rounded-xl border border-stone-200 bg-white p-3"
+      >
+        <span class="text-xs text-stone-500">← 前の記事</span>
+        <span class="mt-1 line-clamp-2">{older.title}</span>
+      </a>
+    ) : (
+      <span />
+    )}
+    {newer && (
+      <a
+        href={`/diary/${newer.id}`}
+        class="rounded-xl border border-stone-200 bg-white p-3 text-right"
+      >
+        <span class="text-xs text-stone-500">次の記事 →</span>
+        <span class="mt-1 line-clamp-2">{newer.title}</span>
+      </a>
+    )}
+  </nav>
+</article>

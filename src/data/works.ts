@@ -158,3 +158,16 @@ export const works: Work[] = [
     ],
   },
 ]
+
+export const workCategories = [...new Set(works.map((work) => work.category))]
+
+export const techSummary = Object.entries(
+  works
+    .flatMap((work) => work.tech)
+    .reduce<Record<string, number>>((counts, tech) => {
+      counts[tech] = (counts[tech] ?? 0) + 1
+      return counts
+    }, {}),
+)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([tech]) => tech)

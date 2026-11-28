@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import PcDiaryList from '../../components/pc/PcDiaryList.astro'
+import SpDiaryList from '../../components/sp/SpDiaryList.astro'
+import { getDiaryEntries } from '../../data/diary'
+
+const entries = await getDiaryEntries()
+---
+
+<BaseLayout title="Diary" current="diary">
+  <PcDiaryList slot="pc" entries={entries} />
+  <SpDiaryList slot="sp" entries={entries} />
+</BaseLayout>

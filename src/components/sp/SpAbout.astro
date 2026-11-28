@@ -1,0 +1,49 @@
+---
+import SectionHeading from '../shared/SectionHeading.astro'
+import Tag from '../shared/Tag.astro'
+import Timeline from '../shared/Timeline.astro'
+import { certificates, courses, education } from '../../data/profile'
+import { techSummary } from '../../data/works'
+---
+
+<div class="space-y-9 pt-6">
+  <header>
+    <h1 class="text-2xl font-bold tracking-tight">About</h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-stone-600">
+      情報工学を専攻する学生です。機械学習の研究と、個人での Web
+      アプリ開発をしています。
+    </p>
+  </header>
+
+  <section>
+    <SectionHeading>Education</SectionHeading>
+    <div class="mt-3">
+      <Timeline items={education} />
+    </div>
+  </section>
+
+  <section>
+    <SectionHeading>Certificates</SectionHeading>
+    <div class="mt-3">
+      <Timeline items={certificates} />
+    </div>
+  </section>
+
+  <section>
+    <SectionHeading>Skills</SectionHeading>
+    <div class="mt-3 flex flex-wrap gap-1">
+      {techSummary.map((tech) => (
+        <Tag class="text-[11px]">{tech}</Tag>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <SectionHeading>Courses</SectionHeading>
+    <ul class="mt-3 space-y-1.5 text-sm text-stone-700">
+      {courses.map((course) => (
+        <li>・{course}</li>
+      ))}
+    </ul>
+  </section>
+</div>

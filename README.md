@@ -1,13 +1,14 @@
 # mypage
 
-個人ホームページ（Vite + React + Tailwind CSS の静的サイト）。
+個人ホームページ（Astro + Tailwind CSS の静的サイト）。PC 版（`lg` 以上）とスマホ版は `src/components/pc` / `src/components/sp` に分けて実装している。
 
 ## 開発
 
 ```bash
+nvm use        # Node 26
 npm install
-npm run dev     # http://localhost:5175
-npm run check   # lint / format / build
+npm run dev    # http://localhost:5175
+npm run check  # astro check / lint / format / build
 ```
 
 ## コンテンツ

@@ -1,0 +1,80 @@
+---
+import NavIcon from '../shared/NavIcon.astro'
+import { navItems } from '../../data/nav'
+import type { NavKey } from '../../data/nav'
+import { apps, profileLinks } from '../../data/links'
+
+interface Props {
+  current?: NavKey
+}
+const { current } = Astro.props
+---
+
+<aside class="sticky top-0 flex h-screen w-72 shrink-0 flex-col border-r border-stone-200 bg-white/60 px-7 py-10 xl:w-80">
+  <a href="/" class="block">
+    <span class="text-2xl font-bold tracking-tight">nakakonakako</span>
+  </a>
+  <p class="mt-3 text-sm leading-relaxed text-stone-600">
+    情報工学を学びながら、Web アプリと機械学習まわりのものを作っています。
+  </p>
+
+  <nav class="mt-10 flex flex-col gap-1" aria-label="メイン">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        aria-current={current === item.key ? 'page' : undefined}
+        class:list={[
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition',
+          current === item.key
+            ? 'bg-stone-900 font-medium text-white'
+            : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900',
+        ]}
+      >
+        <NavIcon name={item.key} class="size-4.5" />
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="mt-10">
+    <p class="px-3 text-xs font-semibold tracking-[0.18em] text-stone-400 uppercase">
+      Apps
+    </p>
+    <ul class="mt-2 flex flex-col gap-1">
+      {apps.map((app) => (
+        <li>
+          <a
+            href={app.url}
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+          >
+            <span
+              class="size-2 rounded-full"
+              style={{ backgroundColor: app.accent }}
+              aria-hidden="true"
+            />
+            {app.name}
+            <span class="ml-auto text-stone-400" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="mt-auto space-y-3 px-3 text-sm">
+    {profileLinks.map((link) => (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block text-stone-500 hover:text-stone-900"
+      >
+        {link.label} ↗
+      </a>
+    ))}
+    <p class="text-xs text-stone-400">
+      © {new Date().getFullYear()} nakakonakako
+    </p>
+  </div>
+</aside>
