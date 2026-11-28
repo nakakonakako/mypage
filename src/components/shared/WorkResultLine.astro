@@ -1,0 +1,26 @@
+---
+import type { WorkResult } from '../../data/works'
+
+interface Props {
+  result: WorkResult
+  size?: 'lg' | 'sm'
+}
+const { result, size = 'lg' } = Astro.props
+---
+
+<p class="border-l-2 border-shu pl-3">
+  <span class="block text-xs text-nezumi">{result.label}</span>
+  <span
+    class:list={[
+      'mt-0.5 block tabular-nums',
+      size === 'lg' ? 'text-2xl' : 'text-xl',
+    ]}
+  >
+    <span class="text-nezumi">{result.before}</span>
+    <span class="mx-1.5 text-base text-nezumi" aria-label="から">
+      →
+    </span>
+    <span class="font-bold text-sumi">{result.after}</span>
+  </span>
+  <span class="mt-0.5 block text-xs text-nezumi">{result.note}</span>
+</p>

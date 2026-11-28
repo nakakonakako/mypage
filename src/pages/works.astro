@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PcWorks from '../components/pc/PcWorks.astro'
+import SpWorks from '../components/sp/SpWorks.astro'
+---
+
+<BaseLayout title="Works" current="works">
+  <PcWorks slot="pc" />
+  <SpWorks slot="sp" />
+</BaseLayout>

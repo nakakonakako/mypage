@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string
+  linkLabel?: string
+  as?: 'h2' | 'h3'
+}
+const { href, linkLabel = '一覧へ', as: Tag = 'h2' } = Astro.props
+---
+
+<div class="flex items-baseline justify-between gap-4 border-b border-sumi pb-2">
+  <Tag class="text-lg font-bold">
+    <slot />
+  </Tag>
+  {href && (
+    <a href={href} class="text-sm text-ai underline-offset-4 hover:underline">
+      {linkLabel}
+    </a>
+  )}
+</div>

@@ -1,0 +1,50 @@
+---
+// data-filter-root 内のボタンで data-category を持つ要素を絞り込む
+interface Props {
+  categories: string[]
+  class?: string
+  buttonClass?: string
+}
+const { categories, class: className, buttonClass } = Astro.props
+---
+
+<div
+  class:list={['flex gap-1.5', className]}
+  role="group"
+  aria-label="分類で絞り込み"
+>
+  {['すべて', ...categories].map((category, index) => (
+    <button
+      type="button"
+      data-filter={index === 0 ? '' : category}
+      aria-pressed={index === 0 ? 'true' : 'false'}
+      class:list={[
+        'shrink-0 rounded border border-sen px-3 py-1 text-sm text-nezumi hover:border-ai hover:text-ai',
+        'aria-pressed:border-ai aria-pressed:bg-ai aria-pressed:text-white',
+        buttonClass,
+      ]}
+    >
+      {category}
+    </button>
+  ))}
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-filter-root]',
+  )) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]')
+    const items = root.querySelectorAll<HTMLElement>('[data-category]')
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter
+        for (const other of buttons) {
+          other.setAttribute('aria-pressed', String(other === button))
+        }
+        for (const item of items) {
+          item.hidden = Boolean(filter) && item.dataset.category !== filter
+        }
+      })
+    }
+  }
+</script>

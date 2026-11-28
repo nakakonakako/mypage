@@ -1,0 +1,58 @@
+---
+import { formatDate } from '../../data/diary'
+import type { DiaryEntry } from '../../data/diary'
+
+interface Props {
+  entries: DiaryEntry[]
+}
+const { entries } = Astro.props
+
+const months = Object.entries(
+  entries.reduce<Record<string, DiaryEntry[]>>((groups, entry) => {
+    const month = entry.date.slice(0, 7)
+    ;(groups[month] ??= []).push(entry)
+    return groups
+  }, {}),
+)
+---
+
+<div>
+  <header class="border-b border-sumi pb-6">
+    <h1 class="text-4xl font-bold">Diary</h1>
+    <p class="mt-3 text-nezumi">その日にやったことの記録</p>
+  </header>
+
+  {entries.length === 0 ? (
+    <p class="mt-10 text-nezumi">まだ書いていません。</p>
+  ) : (
+    months.map(([month, items]) => (
+      <section class="grid grid-cols-[8rem_minmax(0,1fr)] gap-10 border-b border-sen py-8">
+        <h2 class="text-lg font-bold tabular-nums">
+          {Number(month.slice(0, 4))}年{Number(month.slice(5))}月
+        </h2>
+        <ul class="space-y-7">
+          {items.map((entry) => (
+            <li>
+              <a href={`/diary/${entry.id}`} class="group block max-w-[44em]">
+                <time
+                  datetime={entry.date}
+                  class="text-sm text-nezumi tabular-nums"
+                >
+                  {formatDate(entry.date)}
+                </time>
+                <span class="mt-1 block text-xl font-bold group-hover:text-ai">
+                  {entry.title}
+                </span>
+                {entry.summary && (
+                  <span class="mt-1.5 block leading-relaxed text-nezumi">
+                    {entry.summary}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
+</div>

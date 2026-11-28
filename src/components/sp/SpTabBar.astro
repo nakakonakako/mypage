@@ -1,0 +1,33 @@
+---
+import NavIcon from '../shared/NavIcon.astro'
+import { navItems } from '../../data/nav'
+import type { NavKey } from '../../data/nav'
+
+interface Props {
+  current?: NavKey
+}
+const { current } = Astro.props
+---
+
+<nav
+  class="fixed inset-x-0 bottom-0 z-20 border-t border-sen bg-kami pb-[env(safe-area-inset-bottom)]"
+  aria-label="メイン"
+>
+  <ul class="grid grid-cols-3">
+    {navItems.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={current === item.key ? 'page' : undefined}
+          class:list={[
+            'flex flex-col items-center gap-1 pt-2 pb-2.5 text-[11px]',
+            current === item.key ? 'font-bold text-ai' : 'text-nezumi',
+          ]}
+        >
+          <NavIcon name={item.key} />
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

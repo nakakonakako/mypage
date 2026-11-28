@@ -1,0 +1,53 @@
+---
+import SectionHeading from '../shared/SectionHeading.astro'
+import TechList from '../shared/TechList.astro'
+import Timeline from '../shared/Timeline.astro'
+import { certificates, courses, education } from '../../data/profile'
+import { techSummary } from '../../data/works'
+import { apps } from '../../data/links'
+---
+
+<div class="space-y-10 pt-6">
+  <header>
+    <h1 class="text-2xl font-bold">About</h1>
+    <p class="mt-2 text-[15px] leading-relaxed text-nezumi">
+      情報工学を専攻しています。今は医用画像からのリンパ節転移推定を研究しています。高専では手話認識を研究しました。個人開発では
+      Web アプリの設計からデプロイまでを取り組んでいます。
+    </p>
+  </header>
+  <section>
+    <SectionHeading>運用中のアプリ</SectionHeading>
+    <ul>
+      {apps.map((app) => (
+        <li class="border-b border-sen">
+          <a href={app.url} class="block py-3.5">
+            <span class="font-bold text-ai">{app.name}</span>
+            <span class="mt-0.5 block text-sm text-nezumi">
+              {app.description}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <SectionHeading>学歴</SectionHeading>
+    <Timeline items={education} />
+  </section>
+  <section>
+    <SectionHeading>修了した講座</SectionHeading>
+    <Timeline items={certificates} />
+  </section>
+  <section>
+    <SectionHeading>作品で使った技術</SectionHeading>
+    <TechList items={techSummary} class="mt-3 text-sumi" />
+  </section>
+  <section>
+    <SectionHeading>受講した講座</SectionHeading>
+    <ul>
+      {courses.map((course) => (
+        <li class="border-b border-sen py-2.5 text-[15px]">{course}</li>
+      ))}
+    </ul>
+  </section>
+</div>

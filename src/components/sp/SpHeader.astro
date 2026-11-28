@@ -1,0 +1,26 @@
+---
+import BrandIcon from '../shared/BrandIcon.astro'
+import { owner, socials } from '../../data/links'
+---
+
+<header class="flex items-center justify-between bg-ai px-5 py-4 text-white">
+  <a href="/" class="leading-tight">
+    <span class="block text-lg font-bold">{owner.name}</span>
+    <span class="block text-xs text-white/65">{owner.handle}</span>
+  </a>
+  <ul class="flex gap-2">
+    {socials.map((social) => (
+      <li>
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.label}
+          class="flex size-10 items-center justify-center rounded border border-white/35 active:bg-white active:text-ai"
+        >
+          <BrandIcon name={social.kind} class="size-5" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</header>
