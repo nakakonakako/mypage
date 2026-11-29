@@ -103,6 +103,8 @@ body {
 .flip-tile {
   position: absolute;
   perspective: 1800px;
+  /* 裏返っている間の隙間から、下の本物のページが見えないようにする */
+  background: var(--color-kami);
 }
 .flip-card {
   position: relative;
@@ -124,7 +126,6 @@ body {
 .flip-back {
   transform: rotateX(180deg);
 }
-
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {

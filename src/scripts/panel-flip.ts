@@ -59,15 +59,12 @@ let swapped: () => void = () => {}
 function cleanup() {
   overlay?.remove()
   overlay = null
-  document
-    .querySelector<HTMLElement>('[data-pc-main]')
-    ?.style.removeProperty('visibility')
 }
 
-function flip(layer: HTMLElement) {
+function flip(layer: HTMLElement, swapDone: Promise<void>) {
   const cards = [...layer.querySelectorAll<HTMLElement>('.flip-card')]
-  return cards.map((card) =>
-    card.animate(
+  return cards.map((card) => {
+    const animation = card.animate(
       [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-180deg)' }],
       {
         duration: FLIP_MS,
@@ -75,8 +72,14 @@ function flip(layer: HTMLElement) {
         easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
         fill: 'forwards',
       },
-    ),
-  )
+    )
+    // 複製は 3D で描かれるぶん文字の見え方が本物と少し違う。
+    // 裏返り終えたパネルから外して、下にある本物のページを見せる
+    animation.addEventListener('finish', () => {
+      swapDone.then(() => card.parentElement?.remove())
+    })
+    return animation
+  })
 }
 document.addEventListener('astro:before-swap', (event) => {
   cleanup()
@@ -125,19 +128,20 @@ document.addEventListener('astro:before-swap', (event) => {
   prune(measure, newContent, layer.getBoundingClientRect().top + height)
   measure.remove()
 
-  const tileW = width / COLS
-  const tileH = height / ROWS
+  // パネルの位置と大きさは整数にして、文字が半端な位置に描かれないようにする
+  const edgeX = (col: number) => Math.round((width * col) / COLS)
+  const edgeY = (row: number) => Math.round((height * row) / ROWS)
   for (let row = 0; row < ROWS; row++) {
     for (let col = 0; col < COLS; col++) {
-      const x = col * tileW
-      const y = row * tileH
+      const x = edgeX(col)
+      const y = edgeY(row)
       const tile = document.createElement('div')
       tile.className = 'flip-tile'
       Object.assign(tile.style, {
         left: `${x}px`,
         top: `${y}px`,
-        width: `${Math.ceil(tileW)}px`,
-        height: `${Math.ceil(tileH)}px`,
+        width: `${edgeX(col + 1) - x}px`,
+        height: `${edgeY(row + 1) - y}px`,
       })
       const card = document.createElement('div')
       card.className = 'flip-card'
@@ -154,7 +158,7 @@ document.addEventListener('astro:before-swap', (event) => {
 
   // 本文の差し替えを待たずに裏返し始める。片付けは、裏返しと差し替えの両方が済んでから
   const swapDone = new Promise<void>((resolve) => (swapped = resolve))
-  const animations = flip(layer)
+  const animations = flip(layer, swapDone)
   Promise.all([swapDone, ...animations.map((a) => a.finished)])
     .catch(() => {})
     .finally(() => {
@@ -176,9 +180,6 @@ document.addEventListener('astro:after-swap', () => {
   }
   markerTop = null
 
-  if (!overlay) return
-  document
-    .querySelector<HTMLElement>('[data-pc-main]')
-    ?.style.setProperty('visibility', 'hidden')
-  swapped()
+  // 新しい本文はパネルの下に置いたまま見せ、裏返り終えたパネルから順に外す
+  if (overlay) swapped()
 })
