@@ -30,21 +30,24 @@ const { categories, class: className, buttonClass } = Astro.props
 </div>
 
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>(
-    '[data-filter-root]',
-  )) {
-    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]')
-    const items = root.querySelectorAll<HTMLElement>('[data-category]')
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter
-        for (const other of buttons) {
-          other.setAttribute('aria-pressed', String(other === button))
-        }
-        for (const item of items) {
-          item.hidden = Boolean(filter) && item.dataset.category !== filter
-        }
-      })
+  // ClientRouter でページを切り替えたあとも、表示のたびに結び付け直す
+  document.addEventListener('astro:page-load', () => {
+    for (const root of document.querySelectorAll<HTMLElement>(
+      '[data-filter-root]',
+    )) {
+      const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]')
+      const items = root.querySelectorAll<HTMLElement>('[data-category]')
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter
+          for (const other of buttons) {
+            other.setAttribute('aria-pressed', String(other === button))
+          }
+          for (const item of items) {
+            item.hidden = Boolean(filter) && item.dataset.category !== filter
+          }
+        })
+      }
     }
-  }
+  })
 </script>

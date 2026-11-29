@@ -73,7 +73,9 @@ body {
 @view-transition {
   navigation: auto;
 }
-::view-transition-old(root),
+::view-transition-old(root) {
+  display: none;
+}
 ::view-transition-new(root) {
   animation: none;
 }
@@ -85,6 +87,39 @@ body {
   @view-transition {
     navigation: none;
   }
+}
+
+/* ページ切り替えのパネル。動きは scripts/panel-flip.ts */
+.flip-layer {
+  position: fixed;
+  top: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-sans);
+  color: var(--color-sumi);
+  word-break: auto-phrase;
+}
+.flip-tile {
+  position: absolute;
+  perspective: 1800px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--color-kami);
+  box-shadow: inset 0 0 0 0.5px var(--color-sen);
+}
+.flip-back {
+  transform: rotateX(180deg);
 }
 
 a:focus-visible,
