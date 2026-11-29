@@ -2,6 +2,7 @@
 // 1 枚ずつひっくり返し、裏面に次のページを出す。
 // Astro の ClientRouter が本文を差し替える前後のイベントで動く。
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+import { anchorScrollTop } from './anchor-scroll'
 
 const COLS = 6
 const ROWS = 4
@@ -60,7 +61,13 @@ function targetScroll(
   const offset =
     target.getBoundingClientRect().top - measure.getBoundingClientRect().top
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
-  return clamp(mainDocTop + offset - margin)
+  // 移動後の本物のページと同じく、リンク先を真ん中に置く
+  return anchorScrollTop(
+    mainDocTop + offset,
+    target.offsetHeight,
+    margin,
+    maxScroll,
+  )
 }
 
 function face(
