@@ -20,7 +20,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
   <ol>
     {works.map((work) => (
       <li
-        id={`pc-${work.title}`}
+        id={`pc-${work.id}`}
         data-category={work.category}
         class="glow -mx-6 grid scroll-mt-8 grid-cols-[8rem_minmax(0,1fr)] gap-x-10 gap-y-6 border-b border-sen px-6 py-9 xl:grid-cols-[9rem_minmax(0,1fr)] 2xl:grid-cols-[9rem_minmax(0,1fr)_18rem]"
       >

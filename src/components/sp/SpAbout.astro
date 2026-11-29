@@ -4,15 +4,16 @@ import TechList from '../shared/TechList.astro'
 import Timeline from '../shared/Timeline.astro'
 import { certificates, courses, education } from '../../data/profile'
 import { techSummary } from '../../data/works'
-import { apps, intro, introKeep } from '../../data/links'
-import Sentences from '../shared/Sentences.astro'
+import { apps, intro } from '../../data/links'
 ---
 
 <div class="space-y-10 pt-6">
   <header>
     <h1 class="text-2xl font-bold">About</h1>
-    <p class="mt-2 text-[15px] leading-relaxed text-nezumi">
-      <Sentences text={intro} keep={introKeep} />
+    <p class="mt-2 text-[15px] leading-relaxed text-nezumi [word-break:normal]">
+      {/* 1 文目だけ改行し、残りは行末まで詰めて続ける */}
+      <span class="block">{intro[0]}</span>
+      <span class="block">{intro.slice(1).join('')}</span>
     </p>
   </header>
   <section>
@@ -36,12 +37,12 @@ import Sentences from '../shared/Sentences.astro'
     </ul>
   </section>
   <section>
-    <SectionHeading>学歴</SectionHeading>
-    <Timeline items={education} />
+    <SectionHeading>経歴</SectionHeading>
+    <Timeline items={education} idPrefix="sp" />
   </section>
   <section>
     <SectionHeading>修了した講座</SectionHeading>
-    <Timeline items={certificates} />
+    <Timeline items={certificates} idPrefix="sp" />
   </section>
   <section>
     <SectionHeading>作品で使った技術</SectionHeading>

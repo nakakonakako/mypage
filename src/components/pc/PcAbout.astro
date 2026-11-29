@@ -4,27 +4,28 @@ import TechList from '../shared/TechList.astro'
 import Timeline from '../shared/Timeline.astro'
 import { certificates, courses, education } from '../../data/profile'
 import { techSummary } from '../../data/works'
-import Sentences from '../shared/Sentences.astro'
-import { intro, introKeep } from '../../data/links'
+import { intro } from '../../data/links'
 ---
 
 <div>
   <header class="border-b border-sumi pb-6">
     <h1 class="text-4xl font-bold">About</h1>
-    <p class="mt-4 max-w-[40em] text-lg leading-relaxed text-nezumi">
-      <Sentences text={intro} keep={introKeep} />
+    <p class="mt-4 text-base leading-relaxed text-nezumi min-[1400px]:text-lg">
+      {/* 専攻と今の研究、高専と個人開発をそれぞれ 1 行にまとめる */}
+      <span class="block [text-wrap:balance]">{intro[0] + intro[1]}</span>
+      <span class="block [text-wrap:balance]">{intro[2] + intro[3]}</span>
     </p>
   </header>
 
   <div class="mt-12 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-16">
     <div class="space-y-14">
       <section>
-        <SectionHeading>学歴</SectionHeading>
-        <Timeline items={education} wide />
+        <SectionHeading>経歴</SectionHeading>
+        <Timeline items={education} wide idPrefix="pc" />
       </section>
       <section>
         <SectionHeading>修了した講座</SectionHeading>
-        <Timeline items={certificates} wide />
+        <Timeline items={certificates} wide idPrefix="pc" />
       </section>
     </div>
 
