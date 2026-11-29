@@ -83,7 +83,7 @@ function flip(layer: HTMLElement, swapDone: Promise<void>) {
 }
 document.addEventListener('astro:before-swap', (event) => {
   cleanup()
-  const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent
+  const { newDocument, viewTransition, to } = event as TransitionBeforeSwapEvent
   // ブラウザの View Transition は新しい画面を撮る間に描画が止まり、パネルの動き出しが遅れる。
   // 使わずに、パネルとメニューの印は自前で動かす
   viewTransition.ready.catch(() => {})
@@ -91,7 +91,8 @@ document.addEventListener('astro:before-swap', (event) => {
   markerTop = marker()?.getBoundingClientRect().top ?? null
   const oldMain = document.querySelector<HTMLElement>('[data-pc-main]')
   const newMain = newDocument.querySelector<HTMLElement>('[data-pc-main]')
-  if (!canAnimate() || !oldMain || !newMain) return
+  // #付きのリンクは移動先でページの途中までスクロールするので、パネルの裏面と合わない。裏返さずに切り替える
+  if (!canAnimate() || !oldMain || !newMain || to.hash) return
 
   const rect = oldMain.getBoundingClientRect()
   const left = rect.left
