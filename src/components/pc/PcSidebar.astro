@@ -53,6 +53,7 @@ const { current } = Astro.props
                   ? 'bg-shu [view-transition-name:nav-marker]'
                   : 'bg-transparent',
               ]}
+              data-nav-marker={current === item.key ? '' : undefined}
               aria-hidden="true"
             />
             {item.label}
