@@ -3,10 +3,26 @@ import { splitSentences } from '../../data/diary'
 
 interface Props {
   text: string
+  /** 文の中でも途中で改行させたくない語句 */
+  keep?: string
 }
-const sentences = splitSentences(Astro.props.text)
+const { text, keep } = Astro.props
+const sentences = splitSentences(text).map((sentence) => {
+  const at = keep ? sentence.indexOf(keep) : -1
+  return at < 0
+    ? { before: sentence, kept: '', after: '' }
+    : {
+        before: sentence.slice(0, at),
+        kept: keep!,
+        after: sentence.slice(at + keep!.length),
+      }
+})
 ---
 
-{sentences.map((sentence) => (
-  <span class="inline-block">{sentence}</span>
+{sentences.map(({ before, kept, after }) => (
+  <span class="inline-block">
+    {before}
+    {kept && <span class="whitespace-nowrap">{kept}</span>}
+    {after}
+  </span>
 ))}
