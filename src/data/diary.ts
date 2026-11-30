@@ -34,13 +34,13 @@ export function splitSentences(text: string) {
   return text.match(/[^。]+。?/g) ?? []
 }
 
-// リンクやコードを含まない段落だけ、文ごとの inline-block にする
+// リンクやコードを含まない段落だけ、文ごとにまとめる。PC では文の途中で改行しにくくする
 export function keepSentences(html: string) {
   return html.replace(
     /<p>([^<]+)<\/p>/g,
     (_, text: string) =>
       `<p>${splitSentences(text)
-        .map((sentence) => `<span class="inline-block">${sentence}</span>`)
+        .map((sentence) => `<span class="sentence">${sentence}</span>`)
         .join('')}</p>`,
   )
 }

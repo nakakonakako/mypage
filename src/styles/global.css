@@ -23,6 +23,39 @@
   word-break: auto-phrase;
 }
 
+/* PC は文や文節の切れ目で改行し、文の途中で行が分かれにくくする */
+.sentence {
+  display: inline-block;
+}
+
+/* スマホは画面が狭く、文節で改行すると行末がそろわない。
+   本文は 1 文字単位で行末まで詰め、見出しだけ文節で改行する */
+@media (width < 64rem) {
+  :root {
+    word-break: normal;
+  }
+  h1,
+  h2,
+  h3 {
+    word-break: auto-phrase;
+  }
+  .sentence {
+    display: inline;
+  }
+  /* 行末の「、」「。」は右の余白にはみ出させ、その分だけ行末を詰める（Safari のみ）。
+     text-wrap: pretty は Safari だと段落全体の行の長さをならすため、どの行も右端の手前で折り返してしまう。
+     スマホでは使わず、行末まで詰める */
+  p,
+  li {
+    hanging-punctuation: allow-end;
+    text-wrap-style: auto;
+  }
+  /* 長いパスなどのコードも途中で折り返す */
+  code {
+    word-break: break-all;
+  }
+}
+
 body {
   background: var(--color-kami);
   color: var(--color-sumi);
