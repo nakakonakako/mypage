@@ -2,6 +2,7 @@
 // 1 枚ずつひっくり返し、裏面に次のページを出す。
 // Astro の ClientRouter が本文を差し替える前後のイベントで動く。
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+import { anchorScrollTop } from './anchor-scroll'
 
 const COLS = 6
 const ROWS = 4
@@ -20,15 +21,53 @@ function cloneContent(main: Element) {
   return copy
 }
 
-// 画面より下にある要素を複製から外す。パネルの枚数分複製するので、量を減らして軽くする
-function prune(original: Element, copy: Element, bottom: number) {
+// 画面より下にある要素を複製から外す。パネルの枚数分複製するので、量を減らして軽くする。
+// 横並び（flex や grid）の中や、その子孫で外すと、残った要素の幅や位置が変わる。
+// 本文から上下に積み重なるだけの所（block）が続く範囲でだけ外す
+function prune(
+  original: Element,
+  copy: Element,
+  bottom: number,
+  inFlow = true,
+) {
+  const display = getComputedStyle(original).display
+  const stacked =
+    inFlow && ['block', 'flow-root', 'list-item'].includes(display)
   const originals = [...original.children]
   const copies = [...copy.children]
   originals.forEach((child, i) => {
     const rect = child.getBoundingClientRect()
-    if (rect.top > bottom) copies[i]?.remove()
-    else if (rect.bottom > bottom) prune(child, copies[i], bottom)
+    if (stacked && rect.top > bottom) copies[i]?.remove()
+    else if (rect.bottom > bottom) prune(child, copies[i], bottom, stacked)
   })
+}
+
+function targetScroll(
+  measure: HTMLElement,
+  mainDocTop: number,
+  to: URL,
+  navigationType: string,
+) {
+  const maxScroll = Math.max(0, mainDocTop + measure.offsetHeight - innerHeight)
+  const clamp = (value: number) => Math.min(Math.max(value, 0), maxScroll)
+  if (navigationType === 'traverse') {
+    return clamp(Number(history.state?.scrollY) || 0)
+  }
+  const id = decodeURIComponent(to.hash.slice(1))
+  const target = id
+    ? measure.querySelector<HTMLElement>(`#${CSS.escape(id)}`)
+    : null
+  if (!target) return 0
+  const offset =
+    target.getBoundingClientRect().top - measure.getBoundingClientRect().top
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  // 移動後の本物のページと同じく、リンク先を真ん中に置く
+  return anchorScrollTop(
+    mainDocTop + offset,
+    target.offsetHeight,
+    margin,
+    maxScroll,
+  )
 }
 
 function face(
@@ -83,7 +122,8 @@ function flip(layer: HTMLElement, swapDone: Promise<void>) {
 }
 document.addEventListener('astro:before-swap', (event) => {
   cleanup()
-  const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent
+  const { newDocument, viewTransition, to, navigationType } =
+    event as TransitionBeforeSwapEvent
   // ブラウザの View Transition は新しい画面を撮る間に描画が止まり、パネルの動き出しが遅れる。
   // 使わずに、パネルとメニューの印は自前で動かす
   viewTransition.ready.catch(() => {})
@@ -99,6 +139,7 @@ document.addEventListener('astro:before-swap', (event) => {
   const height = innerHeight
   // 本文の上端が画面外に出ているときは、その分だけずらして今の見た目に合わせる
   const oldTop = rect.top
+  const mainDocTop = rect.top + scrollY
   const oldContent = cloneContent(oldMain)
   prune(oldMain, oldContent, height)
 
@@ -113,7 +154,7 @@ document.addEventListener('astro:before-swap', (event) => {
   })
 
   // 次のページは一度だけ見えない状態で並べて、画面に入る分を測ってから複製する
-  const measure = cloneContent(newMain)
+  const measure = newMain.cloneNode(true) as HTMLElement
   Object.assign(measure.style, {
     position: 'absolute',
     top: '0',
@@ -123,9 +164,16 @@ document.addEventListener('astro:before-swap', (event) => {
   // body は差し替わるので、html 直下に置く
   document.documentElement.append(layer)
   layer.append(measure)
-  const newContent = measure.cloneNode(true) as HTMLElement
+  // 移動後のスクロール位置。#付きのリンクはその要素の位置、戻る・進むは前に見ていた位置になる
+  const newScroll = targetScroll(measure, mainDocTop, to, navigationType)
+  const newTop = mainDocTop - newScroll
+  const newContent = cloneContent(measure)
   newContent.removeAttribute('style')
-  prune(measure, newContent, layer.getBoundingClientRect().top + height)
+  prune(
+    measure,
+    newContent,
+    measure.getBoundingClientRect().top - newTop + height,
+  )
   measure.remove()
 
   // パネルの位置と大きさは整数にして、文字が半端な位置に描かれないようにする
@@ -148,7 +196,7 @@ document.addEventListener('astro:before-swap', (event) => {
       card.dataset.order = String(row + col)
       card.append(
         face(oldContent, width, x, y - oldTop, false),
-        face(newContent, width, x, y, true),
+        face(newContent, width, x, y - newTop, true),
       )
       tile.append(card)
       layer.append(tile)
