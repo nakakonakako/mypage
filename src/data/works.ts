@@ -12,6 +12,8 @@ export type WorkResult = {
 }
 
 export type Work = {
+  /** Works ページ内のリンク先に使う */
+  id: string
   title: string
   period: string
   category:
@@ -27,6 +29,7 @@ export type Work = {
 // 新しいものを上に並べる
 export const works: Work[] = [
   {
+    id: 'lymph-node',
     title: 'CT・PET 画像からのリンパ節転移推定',
     period: '2026 –',
     category: '研究',
@@ -41,6 +44,7 @@ export const works: Work[] = [
     links: [],
   },
   {
+    id: 'receipt-manager',
     title: 'AI家計簿',
     period: '2025 –',
     category: 'Web アプリ',
@@ -61,6 +65,7 @@ export const works: Work[] = [
     ],
   },
   {
+    id: 'price-memo',
     title: '単価メモ',
     period: '2025 –',
     category: 'Web アプリ',
@@ -80,6 +85,7 @@ export const works: Work[] = [
     ],
   },
   {
+    id: 'geniac-math',
     title: 'LLM の数学推論チューニング',
     period: '2026',
     category: 'コンペ',
@@ -100,6 +106,7 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'pcon-detection',
     title: 'Pコン跡の認識',
     period: '2026',
     category: 'コンペ',
@@ -125,6 +132,7 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'vizwiz-vqa',
     title: 'VizWiz の画像質問応答',
     period: '2026',
     category: '講座',
@@ -139,6 +147,7 @@ export const works: Work[] = [
     links: [],
   },
   {
+    id: 'rungame',
     title: 'RunGame',
     period: '2025',
     category: '部活・サークル',
@@ -152,6 +161,7 @@ export const works: Work[] = [
     links: [],
   },
   {
+    id: 'portfolio-hackathon',
     title: 'ポートフォリオ共有アプリ',
     period: '2025',
     category: 'ハッカソン',
@@ -165,6 +175,7 @@ export const works: Work[] = [
     links: [],
   },
   {
+    id: 'kaggle',
     title: 'Kaggle',
     period: '2025',
     category: 'コンペ',
@@ -175,6 +186,7 @@ export const works: Work[] = [
     links: [{ kind: 'github', url: 'https://github.com/nakakonakako/kaggle' }],
   },
   {
+    id: 'sign-language',
     title: '自己教師あり学習による連続手話認識',
     period: '2024 – 2025',
     category: '研究',
@@ -200,6 +212,7 @@ export const works: Work[] = [
     },
   },
   {
+    id: 'vtol',
     title: 'VTOL フライトコントローラ',
     period: '2023',
     category: '部活・サークル',

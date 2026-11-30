@@ -2,19 +2,22 @@ export type TimelineItem = {
   period: string
   title: string
   detail?: string
+  /** 卒業研究にあたる作品の id。Works の該当箇所へリンクする */
+  research?: string
 }
 
 export const education: TimelineItem[] = [
   {
     period: '2025年4月 –',
     title: '三重大学 工学部 総合工学科 情報工学コース',
-    detail:
-      '3年次編入。ヒューマンコンピュータインタラクション研究室で医用画像の研究',
+    detail: '3年次編入。ヒューマンコンピュータインタラクション研究室',
+    research: 'lymph-node',
   },
   {
     period: '– 2025年3月',
     title: '豊田工業高等専門学校 情報工学科',
-    detail: '木村研究室で手話認識の研究',
+    detail: '木村研究室',
+    research: 'sign-language',
   },
 ]
 
