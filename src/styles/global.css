@@ -42,10 +42,10 @@
   .sentence {
     display: inline;
   }
-  /* 英単語や「、」の禁則で行末が 1〜2 文字分空くので、両端そろえで右端を合わせる */
+  /* 行末の「、」「。」は右の余白にはみ出させ、その分だけ行末を詰める（Safari のみ） */
   p,
   li {
-    text-align: justify;
+    hanging-punctuation: allow-end;
   }
   /* 長いパスなどのコードも途中で折り返す */
   code {
