@@ -21,7 +21,26 @@ export const education: TimelineItem[] = [
   },
 ]
 
+// 受験番号や証書番号、証明書の PDF は載せない
+export const qualifications: TimelineItem[] = [
+  {
+    period: '2026年1月',
+    title: 'TOEIC Listening & Reading',
+    detail: '820点',
+  },
+  {
+    period: '2025年4月',
+    title: '応用情報技術者試験',
+    detail: '合格',
+  },
+]
+
 export const certificates: TimelineItem[] = [
+  {
+    period: '2026年1月',
+    title: '東京大学 松尾・岩澤研究室 DeepLearning 基礎講座',
+    detail: '修了',
+  },
   {
     period: '2025年11月',
     title: '富士フイルム AI アカデミー 自然言語アカデミー',
@@ -40,7 +59,6 @@ export const certificates: TimelineItem[] = [
 ]
 
 export const courses: string[] = [
-  'DeepLearning 基礎講座',
   'GCI データサイエンス講座',
   'Physical AI 講座',
   'AI エンジニアリング実践講座',
