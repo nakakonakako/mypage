@@ -58,7 +58,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
                 class="inline-flex items-center gap-2 rounded border border-ai px-3 py-2 text-sm text-ai active:bg-ai active:text-white"
               >
                 <BrandIcon name={link.kind} />
-                {linkLabels[link.kind]}
+                {link.label ?? linkLabels[link.kind]}
               </a>
             ))}
           </div>

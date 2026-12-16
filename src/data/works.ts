@@ -2,6 +2,8 @@
 export type WorkLink = {
   kind: 'site' | 'github'
   url: string
+  /** 省略すると kind ごとの名前を使う */
+  label?: string
 }
 
 export type WorkResult = {
@@ -26,8 +28,29 @@ export type Work = {
   result?: WorkResult
 }
 
+const geniacTheme2: WorkLink = {
+  kind: 'site',
+  url: 'https://geniac-prize.nedo.go.jp/theme2/',
+  label: 'GENIAC-PRIZE テーマ2',
+}
+
 // 新しいものを上に並べる
 export const works: Work[] = [
+  {
+    // コンペは 2027年3月まで続く。手法・モデル名・スコアは終了まで書かない
+    id: 'geniac-robot',
+    title: 'ロボット操作エージェント',
+    period: '2026',
+    category: 'コンペ',
+    summary:
+      'GENIAC-PRIZE 2026 テーマ2 の予選課題。言葉の指示を受けて、シミュレータ上のロボットに作業をさせるエージェントをチームで開発。',
+    highlights: [
+      'つかむ・置く・しまうなどの動作の改善を担当',
+      '失敗の原因を切り分ける評価ツールを作成',
+    ],
+    tech: ['Python', 'LLM', 'VLM'],
+    links: [geniacTheme2],
+  },
   {
     id: 'lymph-node',
     title: 'CT・PET 画像からのリンパ節転移推定',
@@ -97,7 +120,7 @@ export const works: Work[] = [
       '評価用の問題を外した検証セットで比較',
     ],
     tech: ['Python', 'PyTorch', 'LoRA', 'vLLM'],
-    links: [],
+    links: [geniacTheme2],
     result: {
       label: '公式スコア',
       before: '0.221',

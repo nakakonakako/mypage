@@ -62,7 +62,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
                     class="inline-flex items-center gap-2 text-ai hover:underline hover:underline-offset-4"
                   >
                     <BrandIcon name={link.kind} />
-                    {linkLabels[link.kind]}
+                    {link.label ?? linkLabels[link.kind]}
                   </a>
                 </li>
               ))}
