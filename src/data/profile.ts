@@ -37,6 +37,11 @@ export const qualifications: TimelineItem[] = [
 
 export const certificates: TimelineItem[] = [
   {
+    period: '2026年1月',
+    title: '東京大学 松尾・岩澤研究室 DeepLearning 基礎講座',
+    detail: '修了',
+  },
+  {
     period: '2025年11月',
     title: '富士フイルム AI アカデミー 自然言語アカデミー',
     detail: 'チャレンジコース修了',
@@ -54,7 +59,6 @@ export const certificates: TimelineItem[] = [
 ]
 
 export const courses: string[] = [
-  'DeepLearning 基礎講座',
   'GCI データサイエンス講座',
   'Physical AI 講座',
   'AI エンジニアリング実践講座',
