@@ -21,6 +21,20 @@ export const education: TimelineItem[] = [
   },
 ]
 
+// 受験番号や証書番号、証明書の PDF は載せない
+export const qualifications: TimelineItem[] = [
+  {
+    period: '2026年1月',
+    title: 'TOEIC Listening & Reading',
+    detail: '820点',
+  },
+  {
+    period: '2025年4月',
+    title: '応用情報技術者試験',
+    detail: '合格',
+  },
+]
+
 export const certificates: TimelineItem[] = [
   {
     period: '2025年11月',

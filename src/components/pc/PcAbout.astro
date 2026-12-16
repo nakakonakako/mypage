@@ -2,7 +2,12 @@
 import SectionHeading from '../shared/SectionHeading.astro'
 import TechList from '../shared/TechList.astro'
 import Timeline from '../shared/Timeline.astro'
-import { certificates, courses, education } from '../../data/profile'
+import {
+  certificates,
+  courses,
+  education,
+  qualifications,
+} from '../../data/profile'
 import { techSummary } from '../../data/works'
 import { intro } from '../../data/links'
 ---
@@ -22,6 +27,10 @@ import { intro } from '../../data/links'
       <section>
         <SectionHeading>経歴</SectionHeading>
         <Timeline items={education} wide idPrefix="pc" />
+      </section>
+      <section>
+        <SectionHeading>資格</SectionHeading>
+        <Timeline items={qualifications} wide idPrefix="pc" />
       </section>
       <section>
         <SectionHeading>修了した講座</SectionHeading>
