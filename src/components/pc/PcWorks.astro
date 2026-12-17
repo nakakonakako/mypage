@@ -22,7 +22,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
       <li
         id={`pc-${work.id}`}
         data-category={work.category}
-        class="glow -mx-6 grid scroll-mt-8 grid-cols-[8rem_minmax(0,1fr)] gap-x-10 gap-y-6 border-b border-sen px-6 py-9 xl:grid-cols-[9rem_minmax(0,1fr)] 2xl:grid-cols-[9rem_minmax(0,1fr)_18rem]"
+        class="glow -mx-6 grid scroll-mt-8 grid-cols-[8rem_minmax(0,1fr)] gap-x-10 gap-y-6 border-b border-sen px-6 py-9 xl:grid-cols-[9rem_minmax(0,1fr)] 2xl:grid-cols-[9rem_minmax(0,42rem)_18rem]"
       >
         <div class="text-sm">
           <p class="text-sumi tabular-nums">{work.period}</p>
@@ -46,8 +46,8 @@ import { linkLabels, workCategories, works } from '../../data/works'
           </ul>
         </div>
 
-        {/* リンクの位置が技術の数で変わらないよう、列の幅と技術欄の高さ（2 行分）を決めておく */}
-        <div class="col-start-2 grid grid-cols-[minmax(0,1fr)_12rem] items-start gap-x-8 text-sm 2xl:col-start-3 2xl:row-start-1 2xl:block">
+        {/* リンクは技術の下の行に左揃えで置く。右の列に出す幅では、技術欄を 2 行分の高さにして位置をそろえる */}
+        <div class="col-start-2 text-sm 2xl:col-start-3 2xl:row-start-1">
           <div>
             <p class="text-nezumi">使った技術</p>
             <TechList
@@ -56,7 +56,7 @@ import { linkLabels, workCategories, works } from '../../data/works'
             />
           </div>
           {work.links.length > 0 && (
-            <ul class="space-y-1.5 2xl:mt-5 2xl:space-y-2">
+            <ul class="mt-4 flex gap-6 2xl:mt-5 2xl:block 2xl:space-y-2">
               {work.links.map((link) => (
                 <li>
                   <a

@@ -80,11 +80,11 @@ export const works: Work[] = [
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Gemini', 'Docker'],
     links: [
-      { kind: 'site', url: 'https://receipt.avantgardechan.com' },
       {
         kind: 'github',
         url: 'https://github.com/nakakonakako/receipt-manager',
       },
+      { kind: 'site', url: 'https://receipt.avantgardechan.com' },
     ],
   },
   {
@@ -100,11 +100,11 @@ export const works: Work[] = [
     ],
     tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Docker'],
     links: [
-      { kind: 'site', url: 'https://memo.avantgardechan.com' },
       {
         kind: 'github',
         url: 'https://github.com/nakakonakako/price-memo',
       },
+      { kind: 'site', url: 'https://memo.avantgardechan.com' },
     ],
   },
   {
