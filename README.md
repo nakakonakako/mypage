@@ -27,28 +27,6 @@ tailnet 内の端末から `https://<この PC>.<tailnet>.ts.net:10000` を開�
 - ポートフォリオ: `src/data/works.ts`（要点と、出典のある成果の数字まで。詳しい内容は各リポジトリの README に書き、`kind: 'readme'` でリンクする）
 - 経歴・修了証: `src/data/profile.ts`
 - アプリへのリンク: `src/data/links.ts`
-- 日記: `content/diary/YYYY-MM-DD.md` を追加すると `/diary` に載る。`npm run diary:new` で、`~/web` 配下の各リポジトリにある今日の自分のコミットを並べた下書きを作れる
-
-```markdown
----
-title: タイトル
-summary: 一覧に出す要約（省略時は本文の最初の段落）
----
-
-本文（Markdown / GFM）
-```
-
-## 日記の公開
-
-日記だけは PR を通さず `main` に直接 push してよい。それ以外の変更は作業ブランチから PR を作る。
-
-```bash
-git switch main && git pull --ff-only
-npm run diary:new        # 今日の下書きを作る
-npm run diary:publish    # content/diary の今日のファイルだけをコミットして main に push
-```
-
-`diary:publish` は、`main` 以外のブランチや、日記以外の変更が混ざっているときは何もせずに止まる。
 
 ## デプロイ
 
