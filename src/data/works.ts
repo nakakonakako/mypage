@@ -28,12 +28,6 @@ export type Work = {
   result?: WorkResult
 }
 
-const geniacTheme2: WorkLink = {
-  kind: 'site',
-  url: 'https://geniac-prize.nedo.go.jp/theme2/',
-  label: 'GENIAC-PRIZE テーマ2',
-}
-
 // 新しいものを上に並べる
 export const works: Work[] = [
   {
@@ -49,7 +43,13 @@ export const works: Work[] = [
       '失敗の原因を切り分ける評価ツールを作成',
     ],
     tech: ['Python', 'LLM', 'VLM'],
-    links: [geniacTheme2],
+    links: [
+      {
+        kind: 'site',
+        url: 'https://geniac-prize.nedo.go.jp/theme2/',
+        label: 'GENIAC-PRIZE テーマ2',
+      },
+    ],
   },
   {
     id: 'lymph-node',
@@ -120,7 +120,7 @@ export const works: Work[] = [
       '評価用の問題を外した検証セットで比較',
     ],
     tech: ['Python', 'PyTorch', 'LoRA', 'vLLM'],
-    links: [geniacTheme2],
+    links: [],
     result: {
       label: '公式スコア',
       before: '0.221',
