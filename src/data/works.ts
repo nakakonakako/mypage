@@ -120,7 +120,12 @@ export const works: Work[] = [
       '評価用の問題を外した検証セットで比較',
     ],
     tech: ['Python', 'PyTorch', 'LoRA', 'vLLM'],
-    links: [],
+    links: [
+      {
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/geniac-math-tuning',
+      },
+    ],
     result: {
       label: '公式スコア',
       before: '0.221',
@@ -167,7 +172,12 @@ export const works: Work[] = [
       'Cross-Attention で画像と質問の特徴を統合',
     ],
     tech: ['Python', 'PyTorch', 'SigLIP2', 'ModernBERT'],
-    links: [],
+    links: [
+      {
+        kind: 'github',
+        url: 'https://github.com/nakakonakako/vizwiz-vqa',
+      },
+    ],
   },
   {
     id: 'rungame',
