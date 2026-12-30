@@ -8,9 +8,15 @@ export type TimelineItem = {
 
 export const education: TimelineItem[] = [
   {
+    period: '2027年4月 –',
+    title: '奈良先端科学技術大学院大学',
+    detail: '生体画像知能研究室に進学予定',
+  },
+  {
     period: '2025年4月 –',
     title: '三重大学 工学部 総合工学科 情報工学コース',
-    detail: '3年次編入。ヒューマンコンピュータインタラクション研究室',
+    detail:
+      '3年次編入、2027年3月卒業予定。ヒューマンコンピュータインタラクション研究室',
     research: 'lymph-node',
   },
   {
