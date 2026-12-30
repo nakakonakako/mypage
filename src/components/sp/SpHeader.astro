@@ -10,6 +10,8 @@ import { owner, socials } from '../../data/links'
   </a>
   <ul class="flex gap-2">
     <li>
+      {/* Cloudflare がアドレスを伏せ字に書き換えると、ページ切り替え後に元へ戻らないので除外する */}
+      <!--email_off-->
       <a
         href={`mailto:${owner.email}`}
         aria-label="メール"
@@ -17,6 +19,7 @@ import { owner, socials } from '../../data/links'
       >
         <BrandIcon name="mail" class="size-5" />
       </a>
+      <!--/email_off-->
     </li>
     {socials.map((social) => (
       <li>
