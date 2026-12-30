@@ -16,14 +16,24 @@ const { current } = Astro.props
     <span class="mt-1 block text-sm text-white/65">{owner.handle}</span>
   </a>
 
-  <ul class="mt-6 flex gap-2">
+  <ul class="mt-6 space-y-2">
+    <li>
+      {/* メールソフトを使わない人も写せるよう、アドレスをそのまま見せる */}
+      <a
+        href={`mailto:${owner.email}`}
+        class="inline-flex items-center gap-2.5 text-sm text-white/80 hover:text-white hover:underline hover:underline-offset-4"
+      >
+        <BrandIcon name="mail" />
+        {owner.email}
+      </a>
+    </li>
     {socials.map((social) => (
       <li>
         <a
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-2 rounded border border-white/35 px-3 py-1.5 text-sm hover:border-white hover:bg-white hover:text-ai"
+          class="inline-flex items-center gap-2.5 text-sm text-white/80 hover:text-white hover:underline hover:underline-offset-4"
         >
           <BrandIcon name={social.kind} />
           {social.label}

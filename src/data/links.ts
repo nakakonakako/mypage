@@ -1,6 +1,8 @@
 export const owner = {
   name: '中西滉太',
   handle: 'nakakonakako',
+  // 大学のアドレス。卒業などで変わったら差し替える
+  email: '423865@m.mie-u.ac.jp',
 }
 
 export type AppLink = {

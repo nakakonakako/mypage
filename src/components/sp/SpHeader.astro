@@ -9,6 +9,15 @@ import { owner, socials } from '../../data/links'
     <span class="block text-xs text-white/65">{owner.handle}</span>
   </a>
   <ul class="flex gap-2">
+    <li>
+      <a
+        href={`mailto:${owner.email}`}
+        aria-label="メール"
+        class="flex size-10 items-center justify-center rounded border border-white/35 active:bg-white active:text-ai"
+      >
+        <BrandIcon name="mail" class="size-5" />
+      </a>
+    </li>
     {socials.map((social) => (
       <li>
         <a
