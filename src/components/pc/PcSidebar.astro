@@ -31,6 +31,14 @@ const { current } = Astro.props
       </li>
     ))}
   </ul>
+  {/* メールソフトを使わない人も写せるよう、アドレスをそのまま見せる */}
+  <a
+    href={`mailto:${owner.email}`}
+    class="mt-4 inline-flex items-center gap-2 self-start text-[13px] text-white/80 hover:text-white hover:underline hover:underline-offset-4"
+  >
+    <BrandIcon name="mail" />
+    {owner.email}
+  </a>
 
   <nav class="mt-12" aria-label="メイン">
     <ul class="space-y-1">
